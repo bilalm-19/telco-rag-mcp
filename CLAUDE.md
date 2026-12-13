@@ -32,6 +32,10 @@ Concepts used:
 
 ## Rules
 - Role access is enforced in code, never in a prompt or tool description.
+- Role is fixed at server start (env var), never a tool argument. Out-of-role chunks
+  are filtered in the query, never returned or refused.
+- Sign-in is out of scope: the client config (`ROLE=...`) stands in for it. The README
+  must say so.
 - Keep code small and readable. Prefer plain functions over abstractions.
 - Comments are short and plain: say why, not what. One line where possible.
 - Explain what each new piece does before moving on.
