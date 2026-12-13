@@ -1,0 +1,50 @@
+# CLAUDE.md
+
+## What this is
+telco-rag-mcp: role-scoped search over support documents, served as an MCP tool.
+A fictional ISP ("Kestrel Broadband") supplies the documents. All documents are
+fictional: no real company names, branding, customer data or internal documents.
+
+Concepts used:
+- RAG: retrieve relevant document chunks, then answer from them with citations.
+- MCP: a standard protocol; this project is an MCP server exposing one tool.
+- Least privilege: each role can only retrieve what it needs, enforced in code.
+- Evaluation: a question set checks that the right documents come back per role.
+- Usage logging: every tool call is recorded in SQLite.
+
+## How it works
+1. `telco_rag/ingest.py` reads `vault/*.md`, chunks by heading, and stores chunks
+   in Chroma with one `role_<name>` true/false tag per role.
+2. `telco_rag/server.py` is an MCP server with one tool, `search_knowledge(query)`.
+3. The role comes from the `ROLE` env var set at server start. It is never a tool
+   argument. The filter runs inside the Chroma query in `retrieval.py`.
+4. Notes with an empty `allowed_roles` (the HR note) are never indexed, so no
+   query can retrieve them.
+
+## Structure
+- `vault/`           Markdown notes. Frontmatter: `title`, `allowed_roles`
+- `telco_rag/`       config, chunking, ingest, retrieval, usage_log, server
+- `eval/`            `questions.csv`, `run_eval.py`
+- `tests/`           access-control and chunking tests
+- `docs/DECISION_LOG.md`   append-only log of key decisions
+- `README.md`, `AGENT_CARD.md`
+- `data/`            generated Chroma index and usage.db (git-ignored)
+
+## Rules
+- Role access is enforced in code, never in a prompt or tool description.
+- Keep code small and readable. Prefer plain functions over abstractions.
+- Comments are short and plain: say why, not what. One line where possible.
+- Explain what each new piece does before moving on.
+
+## Decision log
+Append key decisions to `docs/DECISION_LOG.md`. Append only: never edit or delete
+past entries. If a decision changes, add a new entry that refers to the old one.
+
+Entry format:
+
+    ## 2026-12-13 14:05 | Short title
+    Decision: what we chose.
+    Why: the reason and what we rejected.
+
+Log decisions such as chunking strategy, embedding model, distance cutoff, role
+design, and anything that changes results. Do not log routine edits.
