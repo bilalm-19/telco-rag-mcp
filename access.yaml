@@ -1,0 +1,9 @@
+# Which roles may see each note in vault/. A note not listed here is not indexed.
+slow-speeds: [frontline, network]
+modem-lights: [frontline, network]
+wifi-and-router: [frontline, network]
+billing-faq: [frontline, network]
+escalation-policy: [frontline, network]
+outage-runbook: [network]
+line-diagnostics: [network]
+node-maintenance: [network]
