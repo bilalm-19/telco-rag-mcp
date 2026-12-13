@@ -18,11 +18,12 @@ Concepts used:
 2. `telco_rag/server.py` is an MCP server with one tool, `search_knowledge(query)`.
 3. The role comes from the `ROLE` env var set at server start. It is never a tool
    argument. The filter runs inside the Chroma query in `retrieval.py`.
-4. Notes with an empty `allowed_roles` (the HR note) are never indexed, so no
-   query can retrieve them.
+4. Which roles see each note is set in `access.yaml`, not in the notes. A note with
+   no entry is not indexed and ingest fails (deny by default).
 
 ## Structure
-- `vault/`           Markdown notes. Frontmatter: `title`, `allowed_roles`
+- `vault/`           Markdown notes, no role information inside
+- `access.yaml`      note name -> roles allowed to see it (the only access policy)
 - `telco_rag/`       config, chunking, ingest, retrieval, usage_log, server
 - `eval/`            `questions.csv`, `run_eval.py`
 - `tests/`           access-control and chunking tests
