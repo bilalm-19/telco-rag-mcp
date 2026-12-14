@@ -24,10 +24,12 @@ Concepts used:
 ## Structure
 - `vault/`           Markdown notes, no role information inside
 - `access.yaml`      note name -> roles allowed to see it (the only access policy)
-- `telco_rag/`       config, chunking, ingest, retrieval, usage_log, server
+- `telco_rag/`       config, chunking, fingerprint, ingest, retrieval, usage_log, server
 - `eval/`            `questions.csv`, `run_eval.py`
 - `tests/`           access-control and chunking tests
 - `docs/DECISION_LOG.md`   append-only log of key decisions
+- `docs/CHUNKING.md`       how notes are cut into chunks
+- `docs/INGEST.md`         what ingest does, its files and functions
 - `README.md`, `AGENT_CARD.md`
 - `data/`            generated Chroma index and usage.db (git-ignored)
 
@@ -35,6 +37,9 @@ Concepts used:
 - Role access is enforced in code, never in a prompt or tool description.
 - Role is fixed at server start (env var), never a tool argument. Out-of-role chunks
   are filtered in the query, never returned or refused.
+- Ingest rebuilds each changed note and stores a fingerprint per note. The server runs
+  ingest at startup, and on a search whose fingerprints no longer match the notes and
+  `access.yaml` it re-ingests before answering. If ingest stops, it refuses the search.
 - Sign-in is out of scope: the client config (`ROLE=...`) stands in for it. The README
   must say so.
 - Keep code small and readable. Prefer plain functions over abstractions.
