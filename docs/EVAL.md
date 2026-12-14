@@ -109,8 +109,19 @@ Status: implemented. Files: `eval/questions.csv`, `eval/questions_holdout.csv`, 
   - One long question fails with the rule off too (pair 11, long), so that is a retrieval limit, not the rule.
 - The rule was not changed after seeing these results. If it is changed later, a new unseen set is needed.
 
+## LLM condensing test (`eval/results/condense/`)
+- Question: given the real tool description, does an LLM turn a long message into a short query, and what does the real search return for it?
+- Method: 16 long messages (12 with an expected section, 2 restricted, 2 out of scope) from `eval/questions_long.csv`. Three models (Haiku, Sonnet, Opus) times three runs, each run in a different message order. Each model got the tool definition exactly as the server sends it and wrote the query it would send. The queries were then run through the real `search()` and scored with `eval/score_condense.py`.
+- Results (9 runs, 144 answers; counts, not scores):
+  - Every query was short: 126 of 126 under 156 characters, none over 500, against messages of 203 to 483 characters. Median length: Haiku 70, Sonnet 98, Opus 107.
+  - Called the tool for all 108 messages that had an answer in the notes. Did not call it for any of the 18 out-of-scope messages.
+  - Right section found: Haiku 36 of 36, Sonnet 35 of 36, Opus 35 of 36. Rank 1: 21, 21 and 17.
+  - The 18 restricted answers (frontline) returned no network-only chunk.
+- For comparison, from `questions_long.csv` (12 messages): the raw long text found 11 and ranked 1 in 6. My hand-written condensed versions found 11 and ranked 1 in 10.
+- What it shows: the LLMs follow the condense instruction and find the right section about as often as hand-written queries. Their queries keep some story detail (for example "streaming buffering"), so rank 1 is closer to the raw long text than to the hand-written versions.
+- Limits: the models were subagents in Claude Code, not a real MCP client. They read the tool definition from a prompt file instead of through tool calling, saw all 16 messages in one prompt, and no message held a customer name or account number, so the "no personal details" ask is barely tested. Whether a real client calls the tool, cites file names and says "nothing found" is still checked by hand.
+
 ## What it does not test
-- **Whether the LLM condenses a long message.** Pairs show condensing helps. Whether the LLM does it is checked in the real client test.
 - **The LLM's answer.** It varies between runs, so it is checked by hand in the real client test:
   - Did it call the tool?
   - Did it cite file names?
