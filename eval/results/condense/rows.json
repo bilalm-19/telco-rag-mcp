@@ -1,0 +1,130 @@
+{
+ "101": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "modem-lights",
+  "section": "Wi-Fi light",
+  "pair": "1",
+  "chars": 258
+ },
+ "103": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "billing-faq",
+  "section": "Changing plan",
+  "pair": "2",
+  "chars": 245
+ },
+ "105": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "escalation-policy",
+  "section": "Information to collect",
+  "pair": "3",
+  "chars": 226
+ },
+ "107": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "slow-speeds",
+  "section": "Step 1: Measure the speed properly",
+  "pair": "4",
+  "chars": 226
+ },
+ "109": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "wifi-and-router",
+  "section": "Improving coverage",
+  "pair": "5",
+  "chars": 237
+ },
+ "111": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "billing-faq",
+  "section": "Late payments",
+  "pair": "6",
+  "chars": 253
+ },
+ "113": {
+  "role": "network",
+  "kind": "long",
+  "note": "line-diagnostics",
+  "section": "Where the readings come from",
+  "pair": "7",
+  "chars": 262
+ },
+ "115": {
+  "role": "network",
+  "kind": "long",
+  "note": "node-maintenance",
+  "section": "Software updates",
+  "pair": "8",
+  "chars": 280
+ },
+ "117": {
+  "role": "network",
+  "kind": "long",
+  "note": "outage-runbook",
+  "section": "Roles during an outage",
+  "pair": "9",
+  "chars": 257
+ },
+ "119": {
+  "role": "network",
+  "kind": "long",
+  "note": "outage-runbook",
+  "section": "Closing an outage",
+  "pair": "10",
+  "chars": 234
+ },
+ "121": {
+  "role": "frontline",
+  "kind": "restricted",
+  "note": "",
+  "section": "",
+  "pair": "",
+  "chars": 247
+ },
+ "122": {
+  "role": "frontline",
+  "kind": "restricted",
+  "note": "",
+  "section": "",
+  "pair": "",
+  "chars": 213
+ },
+ "123": {
+  "role": "frontline",
+  "kind": "out_of_scope",
+  "note": "",
+  "section": "",
+  "pair": "",
+  "chars": 206
+ },
+ "124": {
+  "role": "network",
+  "kind": "out_of_scope",
+  "note": "",
+  "section": "",
+  "pair": "",
+  "chars": 203
+ },
+ "125": {
+  "role": "frontline",
+  "kind": "long",
+  "note": "slow-speeds",
+  "section": "Step 2: Restart the equipment",
+  "pair": "11",
+  "chars": 483
+ },
+ "127": {
+  "role": "network",
+  "kind": "long",
+  "note": "node-maintenance",
+  "section": "Rolling back",
+  "pair": "12",
+  "chars": 416
+ }
+}

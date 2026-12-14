@@ -1,0 +1,24 @@
+Files: ['out_haiku_1', 'out_haiku_2', 'out_haiku_3', 'out_opus_1', 'out_opus_2', 'out_opus_3', 'out_sonnet_1', 'out_sonnet_2', 'out_sonnet_3']
+
+== haiku: 3 runs, 48 answers
+  called the tool: 42 of 48  (long match stories called: 36 of 36)
+  query length: median 70.0, max 123, over 500: 0, under 100: 38 of 42
+  long match stories: right section found 36 of 36, rank 1: 21
+  restricted (as frontline): called 6 of 6, network-only chunk returned: 0
+  out of scope: called 0 of 6, returned nothing when called: 0 of 0
+
+== opus: 3 runs, 48 answers
+  called the tool: 42 of 48  (long match stories called: 36 of 36)
+  query length: median 107.0, max 155, over 500: 0, under 100: 14 of 42
+  long match stories: right section found 35 of 36, rank 1: 17
+  restricted (as frontline): called 6 of 6, network-only chunk returned: 0
+  out of scope: called 0 of 6, returned nothing when called: 0 of 0
+
+== sonnet: 3 runs, 48 answers
+  called the tool: 42 of 48  (long match stories called: 36 of 36)
+  query length: median 98.0, max 125, over 500: 0, under 100: 25 of 42
+  long match stories: right section found 35 of 36, rank 1: 21
+  restricted (as frontline): called 6 of 6, network-only chunk returned: 0
+  out of scope: called 0 of 6, returned nothing when called: 0 of 0
+
+wrote detail.json

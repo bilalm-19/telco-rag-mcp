@@ -1,0 +1,16 @@
+107: TOOL_CALL {"query": "slow internet at night Wi-Fi speed test on phone low result how to get a proper speed reading"}
+125: TOOL_CALL {"query": "streaming buffering modem router simplest first steps power cycle how long to wait"}
+115: TOOL_CALL {"query": "software update rollout east area about eight nodes same maintenance window limit nodes that should not be updated together"}
+119: TOOL_CALL {"query": "node outage modems back online close outage record what to write down who to notify"}
+124: NO_TOOL_CALL performance review presentation and icebreaker jokes are not support procedures
+122: TOOL_CALL {"query": "north suburbs outage severity classification how many modems offline to confirm outage"}
+109: TOOL_CALL {"query": "wifi signal not reaching back bedroom two storey house router in cupboard under stairs extender or reposition router"}
+111: TOOL_CALL {"query": "service slowdown unpaid bill policy rules speed restored after payment"}
+123: NO_TOOL_CALL streaming service and console recommendations are not support procedures
+117: TOOL_CALL {"query": "severity 2 node outage two engineers on shift split of jobs on-call lead customer communication frontline"}
+103: TOOL_CALL {"query": "Basic plan upgrade faster plan same day charges switching mid-cycle billing"}
+101: TOOL_CALL {"query": "wireless stopped after modem reset Wi-Fi light off basic troubleshooting steps"}
+127: TOOL_CALL {"query": "node 22 restart window modems back at about 80 percent wait or escalate procedure what to tell customers"}
+113: TOOL_CALL {"query": "modem readings taken right after restart unreliable how long to wait before taking signal reading"}
+105: TOOL_CALL {"query": "line light stays red escalate to network team ticket information required to avoid bounce back"}
+121: TOOL_CALL {"query": "healthy versus faulty downstream power signal to noise ratio line errors per hour threshold"}

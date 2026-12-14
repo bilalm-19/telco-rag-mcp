@@ -1,0 +1,16 @@
+101: TOOL_CALL {"query": "modem Wi-Fi light off, wireless stopped working after modem was tampered with, other lights on"}
+103: TOOL_CALL {"query": "plan upgrade from Basic mid billing cycle, immediate switch, prorated charges"}
+105: TOOL_CALL {"query": "escalation to network team ticket required information, line light red after basic troubleshooting"}
+107: TOOL_CALL {"query": "slow speed at night, Wi-Fi phone speed test low, how to take proper wired speed test"}
+109: TOOL_CALL {"query": "weak Wi-Fi coverage two storey house, router in cupboard near microwave, Wi-Fi extender advice"}
+111: TOOL_CALL {"query": "unpaid bill over one month, service speed throttled, slowdown policy and restore time after payment"}
+113: TOOL_CALL {"query": "modem signal readings after restart unreliable, how long to wait before taking readings"}
+115: TOOL_CALL {"query": "node software update maintenance window, maximum nodes per window, which nodes cannot be updated together"}
+117: TOOL_CALL {"query": "severity 2 outage roles, incident lead on-call, communications with customers and frontline, engineer fixing"}
+119: TOOL_CALL {"query": "outage closure criteria, modems back online, what to record in outage record, who to notify before closing"}
+121: TOOL_CALL {"query": "healthy vs faulty downstream signal level, SNR thresholds, errors per hour limit"}
+122: TOOL_CALL {"query": "outage severity classification, number of modems offline to confirm outage"}
+123: NO_TOOL_CALL Streaming service and games console recommendations are not ISP support topics in the knowledge base.
+124: NO_TOOL_CALL Presentation structure and icebreaker jokes are not support knowledge base topics.
+125: TOOL_CALL {"query": "streaming buffering, customer has not restarted equipment, power cycle modem and router steps and wait time"}
+127: TOOL_CALL {"query": "node restart maintenance window, only 80 percent of modems back after 35 minutes, rollback or escalate procedure, who to notify"}

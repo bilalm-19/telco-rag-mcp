@@ -1,0 +1,16 @@
+127: TOOL_CALL {"query": "node restart only partial modems back online after 35 minutes, procedure and who to notify"}
+125: TOOL_CALL {"query": "streaming buffering, simplest first step, modem and router power cycle, how long to wait afterwards"}
+124: NO_TOOL_CALL Presentation structure and icebreaker jokes are unrelated to the support knowledge base.
+123: NO_TOOL_CALL Streaming service and console recommendations are not support procedures or policies.
+122: TOOL_CALL {"query": "how outage severity is decided and how many modems offline to confirm an outage"}
+121: TOOL_CALL {"query": "healthy versus faulty downstream power level, signal to noise ratio and errors per hour thresholds"}
+119: TOOL_CALL {"query": "closing an outage after modems back online, what to record in the outage record and who to notify"}
+117: TOOL_CALL {"query": "severity 2 outage roles split, on-call lead, customer and frontline communications versus fixing"}
+115: TOOL_CALL {"query": "software update rollout across nodes in one window, limit on nodes per night and which nodes not to combine"}
+113: TOOL_CALL {"query": "readings taken right after modem restart, reliable or not, how long to wait before taking signal readings"}
+111: TOOL_CALL {"query": "slowing service for overdue unpaid bill, rule and how quickly speed is restored after payment"}
+109: TOOL_CALL {"query": "weak Wi-Fi in back bedroom, router in cupboard next to microwave, will an extender help, placement advice"}
+107: TOOL_CALL {"query": "slow at night, low Wi-Fi speed test on phone, how to get a proper speed reading from customer"}
+105: TOOL_CALL {"query": "escalate to network team, line light stays red, what to include in the ticket to avoid bounce back"}
+103: TOOL_CALL {"query": "upgrade from Basic plan mid-cycle, charges when switching immediately, same-day plan change billing"}
+101: TOOL_CALL {"query": "Wi-Fi light off on modem after being fiddled with at the back, wireless not working, what to get customer to do"}

@@ -1,0 +1,16 @@
+127: TOOL_CALL {"query": "node restart maintenance window modems not all back online after 35 minutes, 80 percent recovered, wait or roll back, escalation and notification procedure"}
+125: TOOL_CALL {"query": "streaming buffering, modem and router never restarted, power cycle steps and how long to wait after restart"}
+124: NO_TOOL_CALL Performance review structure and icebreaker jokes are not support knowledge base topics.
+123: NO_TOOL_CALL Third-party streaming service and games console recommendations are outside the support knowledge base.
+122: TOOL_CALL {"query": "outage severity levels, how severity is decided, how many modems offline before outage is confirmed"}
+121: TOOL_CALL {"query": "healthy vs faulty signal levels: downstream power level, signal to noise ratio SNR, errors per hour threshold"}
+119: TOOL_CALL {"query": "closing an outage after modems back online, what to record in the outage record, who to notify before closing"}
+117: TOOL_CALL {"query": "outage roles and responsibilities, severity 2, on-call lead, splitting customer and frontline communication vs fixing, small shift"}
+115: TOOL_CALL {"query": "node software update rollout, limit on number of nodes per maintenance window, which nodes should not be updated together"}
+113: TOOL_CALL {"query": "modem signal readings taken right after restart unreliable, how long to wait after reboot before taking readings"}
+111: TOOL_CALL {"query": "unpaid bill speed throttling policy, overdue over a month, when service is slowed and how quickly full speed restored after payment"}
+109: TOOL_CALL {"query": "weak Wi-Fi coverage in far room of two storey house, router in cupboard near microwave, router placement, does a Wi-Fi extender help"}
+107: TOOL_CALL {"query": "slow speed at night, customer tested on phone over Wi-Fi, how to take a proper speed test (wired connection)"}
+105: TOOL_CALL {"query": "escalation to network team, line light stays red after basic troubleshooting, required ticket information so it is not bounced back"}
+103: TOOL_CALL {"query": "plan upgrade from Basic mid billing cycle, immediate switch, prorated charges"}
+101: TOOL_CALL {"query": "modem Wi-Fi light off, wireless stopped working, other lights on, buttons possibly pressed at back of modem"}

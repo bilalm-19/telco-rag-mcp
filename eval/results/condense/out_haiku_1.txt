@@ -1,0 +1,16 @@
+101: TOOL_CALL {"query": "modem wireless Wi-Fi light off stopped after restart troubleshooting steps"}
+103: TOOL_CALL {"query": "plan upgrade Basic to faster same day charges billing proration"}
+105: TOOL_CALL {"query": "line light red escalation ticket network team required details"}
+107: TOOL_CALL {"query": "slow speed evening speed test over Wi-Fi wired reading procedure"}
+109: TOOL_CALL {"query": "Wi-Fi signal weak back bedroom two storey router placement extender"}
+111: TOOL_CALL {"query": "unpaid bill service slowed throttling restore after payment policy"}
+113: TOOL_CALL {"query": "modem restart readings taken too early wait time before signal reading"}
+115: TOOL_CALL {"query": "software update nodes east area maintenance window limit per night"}
+117: TOOL_CALL {"query": "severity 2 outage roles on-call lead customer comms split engineers"}
+119: TOOL_CALL {"query": "outage closure record notify after modems back online"}
+121: TOOL_CALL {"query": "downstream power SNR healthy faulty thresholds uncorrectable errors per hour"}
+122: TOOL_CALL {"query": "outage severity criteria modems offline confirm official outage"}
+123: NO_TOOL_CALL Product and console recommendation, not a support troubleshooting or policy question.
+124: NO_TOOL_CALL Presentation advice and jokes, unrelated to the support knowledge base.
+125: TOOL_CALL {"query": "streaming buffering modem router power cycle simplest steps wait time"}
+127: TOOL_CALL {"query": "node restart window 80 percent modems back online procedure next steps"}

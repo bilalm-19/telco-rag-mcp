@@ -1,0 +1,16 @@
+101: TOOL_CALL {"query": "Wi-Fi light off, wireless stopped working after modem buttons or switch at back pressed by children, other lights on"}
+103: TOOL_CALL {"query": "upgrade plan immediately from Basic to faster plan mid-billing cycle charges and proration"}
+105: TOOL_CALL {"query": "escalate to network team ticket required information, line light stays red, basic steps tried"}
+107: TOOL_CALL {"query": "slow internet at night, how to get accurate speed test from customer, wired connection versus Wi-Fi on phone"}
+109: TOOL_CALL {"query": "weak Wi-Fi signal in far room, router placement in cupboard near microwave, will Wi-Fi extender help"}
+111: TOOL_CALL {"query": "overdue unpaid bill service slowed policy, how soon speed is restored after payment"}
+113: TOOL_CALL {"query": "modem restarted, how long to wait before taking signal readings, readings right after reboot reliable"}
+115: TOOL_CALL {"query": "software update maintenance window on nodes, maximum nodes per window, which nodes not to upgrade together"}
+117: TOOL_CALL {"query": "severity 2 outage roles split between engineers, on-call lead, customer and frontline communications"}
+119: TOOL_CALL {"query": "closing an outage after modems back online, what to record in outage record and who to notify"}
+121: TOOL_CALL {"query": "healthy versus faulty downstream power level, signal to noise ratio and errors per hour thresholds"}
+122: TOOL_CALL {"query": "how outage severity is decided and number of modems offline to confirm an outage"}
+123: NO_TOOL_CALL Off-topic: streaming services and consoles are not support knowledge base material.
+124: NO_TOOL_CALL Off-topic: presentation structure and jokes have nothing to do with the support knowledge base.
+125: TOOL_CALL {"query": "buffering streaming, customer has not restarted equipment, simplest first step power cycle modem and router, how long to wait"}
+127: TOOL_CALL {"query": "node restart window, only about 80 percent of modems back after 35 minutes, what to do next, rollback or wait, who to notify"}

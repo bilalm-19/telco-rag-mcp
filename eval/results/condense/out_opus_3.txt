@@ -1,0 +1,16 @@
+107: TOOL_CALL {"query": "slow speeds at night, phone Wi-Fi speed test low, how to run a proper wired speed test procedure"}
+125: TOOL_CALL {"query": "streaming buffering, modem and router power cycle restart steps, how long to wait after restart, no restart tried yet"}
+115: TOOL_CALL {"query": "node software update maintenance window limit on number of nodes per window, which nodes cannot be updated together"}
+119: TOOL_CALL {"query": "closing outage after modems back online, outage record required details, who to notify before closing"}
+124: NO_TOOL_CALL General presentation and joke request unrelated to the support knowledge base
+122: TOOL_CALL {"query": "outage severity classification, number of modems offline threshold to confirm outage"}
+109: TOOL_CALL {"query": "weak Wi-Fi coverage in back bedroom of two storey house, router in cupboard near microwave, router placement and Wi-Fi extender advice"}
+111: TOOL_CALL {"query": "unpaid bill over a month, service speed throttled, non-payment slowdown policy, how quickly speed restored after payment"}
+123: NO_TOOL_CALL Streaming service and games console recommendations are outside the support knowledge base
+117: TOOL_CALL {"query": "severity 2 outage roles, on-call lead, engineer fixing vs communicating with customers and frontline, small team role split"}
+103: TOOL_CALL {"query": "plan upgrade from Basic plan mid billing cycle, immediate switch, prorated charges"}
+101: TOOL_CALL {"query": "modem Wi-Fi light off, wireless stopped working after modem buttons pressed, other lights on, Wi-Fi troubleshooting"}
+127: TOOL_CALL {"query": "node restart in maintenance window, only 80 percent of modems back online after 35 minutes, when to roll back or escalate, who to notify"}
+113: TOOL_CALL {"query": "modem signal readings taken right after restart look bad, how long to wait after modem restart before taking readings"}
+105: TOOL_CALL {"query": "escalation to network team, line light stays red after basic troubleshooting, required ticket information"}
+121: TOOL_CALL {"query": "healthy vs faulty downstream power level, signal to noise ratio SNR thresholds, errors per hour limit"}
