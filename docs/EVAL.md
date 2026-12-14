@@ -69,7 +69,7 @@ Status: implemented. Files: `eval/questions.csv`, `eval/questions_holdout.csv`, 
 - **Best distances:** used to set the cutoff.
 - Counts, not percentages. 40 questions is too few for percentages.
 
-## Questions (40, plus 15 unseen)
+## Questions (40, plus 15 unseen and 28 long)
 | Kind | Rows |
 |---|---|
 | Plain, as frontline | 8 |
@@ -95,7 +95,22 @@ Status: implemented. Files: `eval/questions.csv`, `eval/questions_holdout.csv`, 
 - `--questions eval/questions_holdout.csv` runs the unseen set.
 - Saved outputs are in `eval/results/`. Any README figure comes from these files.
 
+## Long questions (`eval/questions_long.csv`, 28 rows)
+- Why: the cutoff was set on short questions. A rambling 200 to 480 character message could embed differently.
+- 12 pairs: a long question (as a technician might describe a call) next to a condensed version of it. Plus 2 restricted and 2 out-of-scope long questions.
+- Run with the rule from `config.py` (`eval/results/long_adopted.txt`) and with it off (`long_cutoff_off.txt`). The runner prints each pair side by side.
+- Results with the rule:
+  - Right section found: long 11 of 12, condensed 11 of 12. Rank 1: long 6, condensed 10.
+  - Restricted: clean 2 of 2. Out of scope: returned nothing 2 of 2. Access violations: 0.
+  - Best distances for long questions (0.24 to 0.52) are in the same range as condensed ones (0.26 to 0.52), so the rule does not treat long questions differently.
+- What it shows:
+  - Long questions find the right note but rank the right section lower. Condensing helps, which is why the tool description asks for it.
+  - One row is lost to the window: "restart modem and router how long to wait" (pair 11, condensed). Its section is 8th with no rule, and the window drops it. The same weakness shows in the first set.
+  - One long question fails with the rule off too (pair 11, long), so that is a retrieval limit, not the rule.
+- The rule was not changed after seeing these results. If it is changed later, a new unseen set is needed.
+
 ## What it does not test
+- **Whether the LLM condenses a long message.** Pairs show condensing helps. Whether the LLM does it is checked in the real client test.
 - **The LLM's answer.** It varies between runs, so it is checked by hand in the real client test:
   - Did it call the tool?
   - Did it cite file names?
