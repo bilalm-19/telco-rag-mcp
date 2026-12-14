@@ -10,7 +10,7 @@ from telco_rag.retrieval import search
 from telco_rag.store import open_collection
 
 QUESTIONS = Path(__file__).with_name("questions.csv")
-KINDS = ("plain", "restricted", "out_of_scope", "typo", "paraphrase", "short")
+KINDS = ("plain", "restricted", "out_of_scope", "typo", "paraphrase", "short", "long", "condensed")
 
 
 def load_questions(path=QUESTIONS):
@@ -65,6 +65,20 @@ def bad_rows(rows, index_sections, access):
     return bad
 
 
+def pair_table(rows, outcome):
+    """One line per pair id: the long question next to its condensed version."""
+    def show(row):
+        rank, best, n = outcome[row["id"]]
+        return f"rank {rank or '-'} / {f'{best:.3f}' if best is not None else '-'} / {n} results"
+    by_pair = {}
+    for row in rows:
+        if row.get("pair"):
+            by_pair.setdefault(row["pair"], {})[row["kind"]] = row
+    return [f"pair {p}: long ({len(k['long']['question'])} chars) {show(k['long'])}  |  "
+            f"condensed ({len(k['condensed']['question'])} chars) {show(k['condensed'])}"
+            for p, k in by_pair.items() if "long" in k and "condensed" in k]
+
+
 def short(results, n=3):
     return "; ".join(f"{r['source']}/{r['section']} {r['distance']:.3f}" for r in results[:n]) or "-"
 
@@ -94,7 +108,7 @@ def main():
 
     violations, differ, tally = [], [], {k: {"n": 0, "found": 0, "rank1": 0} for k in KINDS}
     match_best, oos_best, counts = [], [], []
-    failures = []
+    failures, outcome = [], {}  # outcome: row id -> (rank, best distance, results returned)
     print("\nid kind result rank best top3")
     for row in rows:
         results = search(collection, row["role"], row["question"], max_distance=cutoff, window=window)
@@ -108,6 +122,7 @@ def main():
 
         passed, rank = judge(row, results, access, cutoff is not None)
         best = results[0]["distance"] if results else None
+        outcome[row["id"]] = (rank, best, len(results))
         if row["id"] in bad_ids:
             status = "BAD"
         else:
@@ -150,6 +165,12 @@ def main():
           sorted(round(d, 3) for _, d in oos_best))
     print("  results returned per question (id:count):",
           " ".join(f"{i}:{n}" for i, _, n in counts))
+
+    pairs = pair_table(rows, outcome)
+    if pairs:
+        print("\nLong vs condensed (pair: chars, then rank / best distance / results returned):")
+        for line in pairs:
+            print(" ", line)
 
     print(f"\nAccess violations: {len(violations)} {violations or ''}")
     print("Second run differed for rows:", differ or "none")

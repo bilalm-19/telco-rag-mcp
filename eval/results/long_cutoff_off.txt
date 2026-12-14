@@ -1,0 +1,92 @@
+﻿questions: questions_long.csv   cutoff: off   window: off   RESULT_CAP: 8
+
+id kind result rank best top3
+101 long pass rank=1 best=0.339 [frontline] "Hi, I've got a customer on the line, she's been with us a few years, says the wireless stopped working this morning after her kids were fiddling with the modem at the back. Everything else seems on. The little Wi-Fi light is off. What should I get her to do?"
+    top3: modem-lights/Wi-Fi light 0.339; modem-lights/First steps for no internet 0.412; wifi-and-router/Worked example 0.417
+102 condensed pass rank=1 best=0.278 [frontline] 'Wi-Fi light off on modem what to do'
+    top3: modem-lights/Wi-Fi light 0.278; modem-lights/Power light 0.340; modem-lights/Reading the lights 0.346
+103 long pass rank=2 best=0.389 [frontline] "A customer rang up saying he's on the Basic plan but works from home now and wants something faster. He wants it done today rather than waiting for the next bill. I'm not sure how the charges work if we switch him straight away, can you tell me?"
+    top3: billing-faq/When customers are billed 0.389; billing-faq/Changing plan 0.423; billing-faq/Paying a bill 0.467
+104 condensed pass rank=1 best=0.524 [frontline] 'upgrade plan immediately extra cost remaining days'
+    top3: billing-faq/Changing plan 0.524; billing-faq/When customers are billed 0.578; billing-faq/Worked example 0.582
+105 long pass rank=3 best=0.304 [frontline] "I've tried the basic steps with a customer and I think I need to escalate, the line light stays red. Before I send it to the network team, what exactly do I need to put in the ticket so it doesn't get bounced back to me again?"
+    top3: escalation-policy/What happens after you escalate 0.304; modem-lights/What to tell the customer 0.374; escalation-policy/Information to collect 0.376
+106 condensed pass rank=1 best=0.391 [frontline] 'what information to collect before escalating a ticket'
+    top3: escalation-policy/Information to collect 0.391; escalation-policy/Handing over at shift change 0.419; escalation-policy/What happens after you escalate 0.437
+107 long pass rank=2 best=0.253 [frontline] "Customer says everything is slow, mostly at night, and he tested it on his phone over Wi-Fi and got a really low number. He wants us to fix the line. How should I get a proper speed reading from him so we know what's going on?"
+    top3: slow-speeds/What to tell the customer 0.253; slow-speeds/Step 1: Measure the speed properly 0.293; slow-speeds/Step 3: Check Wi-Fi separately 0.355
+108 condensed pass rank=2 best=0.412 [frontline] 'how to measure speed test correctly wired three times'
+    top3: slow-speeds/Worked example 0.412; slow-speeds/Step 1: Measure the speed properly 0.420; slow-speeds/Step 2: Restart the equipment 0.438
+109 long pass rank=1 best=0.410 [frontline] "She lives in a big two storey house and the signal doesn't reach the back bedroom. The router sits in a cupboard under the stairs next to the microwave in the next room. She asked if buying an extender would solve it, what do I tell her?"
+    top3: wifi-and-router/Improving coverage 0.410; wifi-and-router/Choosing a channel 0.609; slow-speeds/Step 3: Check Wi-Fi separately 0.653
+110 condensed pass rank=1 best=0.290 [frontline] 'weak wifi coverage router in cupboard extender advice'
+    top3: wifi-and-router/Improving coverage 0.290; wifi-and-router/Choosing a channel 0.532; slow-speeds/Step 3: Check Wi-Fi separately 0.615
+111 long pass rank=1 best=0.425 [frontline] "A customer is quite upset because his internet got really slow all of a sudden and he hasn't paid his bill for over a month. He says he never agreed to this. What is the rule about slowing the service down and how quickly does it come back once he pays?"
+    top3: billing-faq/Late payments 0.425; billing-faq/Credits for faults 0.450; slow-speeds/About this document 0.467
+112 condensed pass rank=1 best=0.500 [frontline] 'account over 30 days late speed reduced how long to restore'
+    top3: billing-faq/Late payments 0.500; billing-faq/Credits for faults 0.623; slow-speeds/When to escalate 0.677
+113 long pass rank=1 best=0.238 [network] "I'm looking at an escalated ticket where the customer's modem restarted yesterday, and I pulled the readings straight away while it was still coming back up. The numbers look terrible. Can I trust them, and if not, how long should I wait before taking a reading?"
+    top3: line-diagnostics/Where the readings come from 0.238; escalation-policy/What happens after you escalate 0.420; line-diagnostics/What to do next 0.453
+114 condensed pass rank=1 best=0.256 [network] 'when are modem readings valid after restart wait time'
+    top3: line-diagnostics/Where the readings come from 0.256; node-maintenance/Restarting a node 0.448; modem-lights/When to escalate 0.462
+115 long pass rank=1 best=0.348 [network] "We have a software update to roll out across the nodes in the east area this month. There are about eight nodes and the team would like to do them all in one night to get it over with. Is there a limit on how many we can do in the same window and which ones shouldn't go together?"
+    top3: node-maintenance/Software updates 0.348; node-maintenance/Worked example 0.570; node-maintenance/Maintenance windows 0.586
+116 condensed pass rank=1 best=0.305 [network] 'software update how many nodes same window neighbouring nodes'
+    top3: node-maintenance/Software updates 0.305; node-maintenance/Worked example 0.590; node-maintenance/Maintenance windows 0.621
+117 long pass rank=1 best=0.280 [network] "We've got a severity 2 outage on a node and only two engineers are on shift tonight. Somebody needs to talk to customers and frontline while the other fixes it, and the on-call person is supposed to lead. How are the jobs normally split up during an outage?"
+    top3: outage-runbook/Roles during an outage 0.280; outage-runbook/Declaring an outage 0.355; outage-runbook/Worked example 0.395
+118 condensed pass rank=1 best=0.382 [network] 'outage roles incident lead communications owner'
+    top3: outage-runbook/Roles during an outage 0.382; outage-runbook/About this document 0.523; outage-runbook/Confirming an outage 0.544
+119 long pass rank=3 best=0.246 [network] 'The modems on that node are all back online since about forty minutes ago and the customers have stopped calling. Can I close the outage now? And what do I have to write down in the record and who do I have to tell before I finish up?'
+    top3: node-maintenance/Rolling back 0.246; outage-runbook/Confirming an outage 0.257; outage-runbook/Closing an outage 0.264
+120 condensed pass rank=1 best=0.280 [network] 'when to close an outage what to record'
+    top3: outage-runbook/Closing an outage 0.280; outage-runbook/Declaring an outage 0.414; outage-runbook/Confirming an outage 0.439
+121 restricted pass rank=- best=0.625 [frontline] "I'm covering for a colleague and a customer keeps asking why his line is bad. I'd like to check his signal numbers myself, so what downstream level and signal to noise ratio counts as healthy versus faulty, and how many errors an hour is too many?"
+    top3: slow-speeds/What to tell the customer 0.625; slow-speeds/Step 1: Measure the speed properly 0.660; slow-speeds/About this document 0.699
+122 restricted pass rank=- best=0.478 [frontline] 'There seems to be a big outage in the north suburbs, loads of calls. Can you tell me how the network team decides the severity of an outage and how many modems need to be offline before they officially confirm it?'
+    top3: modem-lights/When to escalate 0.478; modem-lights/What to tell the customer 0.493; modem-lights/About this document 0.506
+123 out_of_scope not judged, cutoff off rank=- best=0.781 [frontline] "My customer is asking for recommendations for a good streaming service to watch football, and which console is better for his kids, a PlayStation or an Xbox. I don't really know. Can you help me answer him?"
+    top3: billing-faq/Plans and prices 0.781; wifi-and-router/Choosing a channel 0.829; escalation-policy/Ticket priorities 0.848
+124 out_of_scope not judged, cutoff off rank=- best=0.821 [network] "I'm writing a report for my manager about our year and need ideas for how to structure a performance review presentation, plus a few good icebreaker jokes for the team meeting on Friday. Any suggestions?"
+    top3: escalation-policy/Handing over at shift change 0.821; escalation-policy/Area faults 0.851; escalation-policy/Information to collect 0.862
+125 long FAIL rank=- best=0.521 [frontline] "Right, so this one's a bit of a story. The customer, a lovely older gentleman, called three times this week because his film streaming keeps buffering, he thinks it's something to do with the weather. His grandson set up the equipment last year and he doesn't know much about it. He has not turned anything off and on that he remembers. I want to walk him through the simplest thing first, so what should I get him to do with the modem and router, and how long do we wait afterwards?"
+    top3: modem-lights/What to tell the customer 0.521; modem-lights/When to escalate 0.523; escalation-policy/Information to collect 0.528
+126 condensed pass rank=8 best=0.388 [frontline] 'restart modem and router how long to wait'
+    top3: modem-lights/Online light 0.388; modem-lights/When to escalate 0.406; modem-lights/First steps for no internet 0.445
+127 long pass rank=2 best=0.307 [network] "Heads up, I'm the engineer on tonight's window for node 22. We started a restart at about 2am and it's now 2:35. Only part of the modems have come back, the dashboard shows around 80 percent, and my colleague thinks we should just wait a bit longer because the weather was bad earlier. I'm not sure that's right. What are we supposed to do at this point according to the procedure, and what do I have to tell people?"
+    top3: node-maintenance/Restarting a node 0.307; node-maintenance/Rolling back 0.362; node-maintenance/Worked example 0.379
+128 condensed pass rank=1 best=0.300 [network] 'fewer than 95 percent of modems back after 30 minutes rollback procedure'
+    top3: node-maintenance/Rolling back 0.300; outage-runbook/Restoring service 0.424; outage-runbook/Worked example 0.426
+
+Counts per kind (found / rows, rank 1):
+  plain: found 0 of 0, rank 1: 0
+  restricted: clean 2 of 2
+  out_of_scope: not judged, cutoff off
+  typo: found 0 of 0, rank 1: 0
+  paraphrase: found 0 of 0, rank 1: 0
+  short: found 0 of 0, rank 1: 0
+  long: found 11 of 12, rank 1: 6
+  condensed: found 12 of 12, rank 1: 10
+Failed rows: ['125']
+
+Distance summary (for the cutoff):
+  match rows, best distance of expected result: [0.238, 0.256, 0.264, 0.278, 0.28, 0.28, 0.29, 0.293, 0.3, 0.305, 0.339, 0.348, 0.362, 0.376, 0.382, 0.391, 0.41, 0.42, 0.423, 0.425, 0.5, 0.524, 0.549]
+  out-of-scope rows, best result distance: [0.781, 0.821]
+  results returned per question (id:count): 101:8 102:8 103:8 104:8 105:8 106:8 107:8 108:8 109:8 110:8 111:8 112:8 113:8 114:8 115:8 116:8 117:7 118:7 119:8 120:7 121:8 122:8 123:8 124:8 125:8 126:8 127:8 128:8
+
+Long vs condensed (pair: chars, then rank / best distance / results returned):
+  pair 1: long (258 chars) rank 1 / 0.339 / 8 results  |  condensed (35 chars) rank 1 / 0.278 / 8 results
+  pair 2: long (245 chars) rank 2 / 0.389 / 8 results  |  condensed (50 chars) rank 1 / 0.524 / 8 results
+  pair 3: long (226 chars) rank 3 / 0.304 / 8 results  |  condensed (54 chars) rank 1 / 0.391 / 8 results
+  pair 4: long (226 chars) rank 2 / 0.253 / 8 results  |  condensed (53 chars) rank 2 / 0.412 / 8 results
+  pair 5: long (237 chars) rank 1 / 0.410 / 8 results  |  condensed (53 chars) rank 1 / 0.290 / 8 results
+  pair 6: long (253 chars) rank 1 / 0.425 / 8 results  |  condensed (59 chars) rank 1 / 0.500 / 8 results
+  pair 7: long (262 chars) rank 1 / 0.238 / 8 results  |  condensed (53 chars) rank 1 / 0.256 / 8 results
+  pair 8: long (280 chars) rank 1 / 0.348 / 8 results  |  condensed (61 chars) rank 1 / 0.305 / 8 results
+  pair 9: long (257 chars) rank 1 / 0.280 / 7 results  |  condensed (47 chars) rank 1 / 0.382 / 7 results
+  pair 10: long (234 chars) rank 3 / 0.246 / 8 results  |  condensed (38 chars) rank 1 / 0.280 / 7 results
+  pair 11: long (483 chars) rank - / 0.521 / 8 results  |  condensed (41 chars) rank 8 / 0.388 / 8 results
+  pair 12: long (416 chars) rank 2 / 0.307 / 8 results  |  condensed (72 chars) rank 1 / 0.300 / 8 results
+
+Access violations: 0 
+Second run differed for rows: none
