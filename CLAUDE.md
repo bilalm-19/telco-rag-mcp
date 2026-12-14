@@ -39,6 +39,8 @@ Concepts used:
 - `docs/EVAL.md`           how retrieval is checked: questions, metrics, cutoff
 - `docs/SERVER.md`         the MCP server: role, start-up, refresh, tool, usage log
 - `docs/CLIENT_TEST.md`    how the real chat client test is run and recorded
+- `docs/SETUP.md`          connecting a chat client: config, instruction text, quirks
+- `docs/SECURITY.md`       what is enforced in code, threats, limits
 - `README.md`       written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
 
