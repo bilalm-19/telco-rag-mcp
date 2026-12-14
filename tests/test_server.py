@@ -9,7 +9,7 @@ import pytest
 
 from telco_rag import config, server
 from telco_rag.retrieval import NOTHING_FOUND
-from telco_rag.server import (LOCKED, NOTICE, UNAVAILABLE, DESCRIPTION, StartError,
+from telco_rag.server import (LOCKED, NOTICE, UNAVAILABLE, DESCRIPTION, INSTRUCTIONS, StartError,
                               build_server, handle_search, load_role, start)
 
 SECRET = ("Reset the optical node card in rack B7 only after the upstream power check "
@@ -208,6 +208,12 @@ def tool_list(state):
 def test_description_names_no_role():
     for role in config.ROLES:
         assert role not in DESCRIPTION.lower()
+
+
+def test_instructions_are_sent_and_name_no_role(paths):
+    for role in config.ROLES:
+        assert role not in INSTRUCTIONS.lower()
+    assert build_server(start("frontline", **paths)).instructions == INSTRUCTIONS
 
 
 def test_tool_has_one_query_input_and_no_role_input(paths):
