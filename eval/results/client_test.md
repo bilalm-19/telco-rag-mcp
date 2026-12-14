@@ -38,4 +38,4 @@ Counts: 8 of 8 support questions searched without being asked in the message; 7 
 - The searching came from a client-side preference text, not from the server instructions, which Desktop did not pass to the chat.
 - One run per question, one client, one model setting. No repeats were run.
 - Retrieval misses: for N4 the "Response targets" chunk was not returned for natural wording, and was returned for "priority 1 medical equipment no service response time target". For N8 the "Declaring an outage" chunk is returned for my own phrasing of the query; the chat's query text is not logged, so the cause there is unknown.
-- Not run in the chat: refresh after a note edit, lock after an access change, and the signal-level question for both roles.
+- Not run in the chat: the signal-level question for both roles. Refresh and lock were run against the real server process outside a chat (eval/results/refresh_and_lock.md).
