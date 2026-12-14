@@ -1,6 +1,6 @@
 # Chunking plan
 
-How `telco_rag/chunking.py` cuts notes into chunks. Status: planned, not yet written.
+How `telco_rag/chunking.py` cuts notes into chunks. Status: implemented in `telco_rag/`, tests in `tests/`.
 
 ## Overview
 

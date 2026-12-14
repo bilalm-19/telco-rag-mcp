@@ -1,6 +1,6 @@
 # Ingest plan
 
-Status: planned, not yet written.
+Status: implemented in `telco_rag/`, tests in `tests/`.
 
 ## What ingest is
 - It builds the search index from the notes.

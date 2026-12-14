@@ -2,8 +2,12 @@
 
 ## What this is
 telco-rag-mcp: role-scoped search over support documents, served as an MCP tool.
-A fictional ISP ("Kestrel Broadband") supplies the documents. All documents are
-fictional: no real company names, branding, customer data or internal documents.
+A fictional ISP supplies the documents. All documents are fictional: no real
+company names, branding, customer data or internal documents, and every figure
+in them is invented.
+
+Roles: `frontline` sees the general support notes. `network` sees those plus the
+network-only notes.
 
 Concepts used:
 - RAG: retrieve relevant document chunks, then answer from them with citations.
@@ -13,8 +17,9 @@ Concepts used:
 - Usage logging: every tool call is recorded in SQLite.
 
 ## How it works
-1. `telco_rag/ingest.py` reads `vault/*.md`, chunks by heading, and stores chunks
-   in Chroma with one `role_<name>` true/false tag per role.
+1. `telco_rag/ingest.py` reads `vault/*.md`, cuts each `##` section into chunks
+   (split by tokens if too long), and stores them in Chroma with one `role_<name>`
+   true/false tag per role. See `docs/INGEST.md` and `docs/CHUNKING.md`.
 2. `telco_rag/server.py` is an MCP server with one tool, `search_knowledge(query)`.
 3. The role comes from the `ROLE` env var set at server start. It is never a tool
    argument. The filter runs inside the Chroma query in `retrieval.py`.
@@ -26,11 +31,11 @@ Concepts used:
 - `access.yaml`      note name -> roles allowed to see it (the only access policy)
 - `telco_rag/`       config, chunking, fingerprint, ingest, retrieval, usage_log, server
 - `eval/`            `questions.csv`, `run_eval.py`
-- `tests/`           access-control and chunking tests
+- `tests/`           chunking, ingest and access-control tests
 - `docs/DECISION_LOG.md`   append-only log of key decisions
 - `docs/CHUNKING.md`       how notes are cut into chunks
 - `docs/INGEST.md`         what ingest does, its files and functions
-- `README.md`, `AGENT_CARD.md`
+- `README.md`, `AGENT_CARD.md`   written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
 
 ## Rules
@@ -42,9 +47,11 @@ Concepts used:
   `access.yaml` it re-ingests before answering. If ingest stops, it refuses the search.
 - Sign-in is out of scope: the client config (`ROLE=...`) stands in for it. The README
   must say so.
+- Never invent results or numbers. Any figure in the README comes from a real run.
 - Keep code small and readable. Prefer plain functions over abstractions.
 - Comments are short and plain: say why, not what. One line where possible.
 - Explain what each new piece does before moving on.
+- Commit or push only when asked.
 
 ## Decision log
 Append key decisions to `docs/DECISION_LOG.md`. Append only: never edit or delete
