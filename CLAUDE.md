@@ -29,12 +29,13 @@ Concepts used:
 ## Structure
 - `vault/`           Markdown notes, no role information inside
 - `access.yaml`      note name -> roles allowed to see it (the only access policy)
-- `telco_rag/`       config, chunking, fingerprint, ingest, retrieval, usage_log, server
+- `telco_rag/`       config, store, chunking, fingerprint, ingest, retrieval, usage_log, server
 - `eval/`            `questions.csv`, `run_eval.py`
 - `tests/`           chunking, ingest and access-control tests
 - `docs/DECISION_LOG.md`   append-only log of key decisions
 - `docs/CHUNKING.md`       how notes are cut into chunks
 - `docs/INGEST.md`         what ingest does, its files and functions
+- `docs/RETRIEVAL.md`      how a question is answered from the index
 - `README.md`, `AGENT_CARD.md`   written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
 

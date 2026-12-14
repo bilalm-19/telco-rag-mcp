@@ -19,9 +19,9 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
   4. plan_changes()          ingest.py       each note: same / rebuild / remove
         |                                    nothing to do -> "up to date", EXIT
   5. remove notes            ingest.py       delete their chunks
-  6. rebuild notes           ingest.py       delete old chunks, then:
-        |                    chunking.py       cut into chunks
-        |                    ingest.py         tag roles
+  6. rebuild notes           ingest.py       for each note:
+        |                    chunking.py       cut into chunks (first, so a failure keeps the old ones)
+        |                    ingest.py         delete old chunks, tag roles
         |                    Chroma            embed and store
   7. report()                ingest.py       what was rebuilt
 ```
@@ -34,24 +34,26 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
     |-- config.py        settings: paths, roles, model name, MAX_TOKENS = 254
     |-- fingerprint.py   compute_fingerprints()
     |-- chunking.py      chunk_note(name, text)
+    |-- store.py         open_collection()
     `-- Chroma           delete, embed, store
 ```
 
 - The server also calls:
   - `ingest()` at startup, and when a search finds a stale index.
-  - `index_matches_files()` (in `fingerprint.py`) on every search.
-- `retrieval.py` calls Chroma to search.
+  - `index_matches_files(collection)` (in `fingerprint.py`) on every search. It takes the open collection.
+- `retrieval.py` opens the index with `store.py` and calls Chroma to search.
+- `open_collection()` is still in `ingest.py` and moves to `store.py` when retrieval is built (see `docs/RETRIEVAL.md`).
 
 ## Functions in `ingest.py`
 - `load_access()`: read `access.yaml`. Stop on an unknown role.
 - `check_coverage()`: notes vs `access.yaml` entries. Stop on any mismatch.
 - `plan_changes()`: which notes to rebuild, remove, or leave.
 - `tag_roles()`: set `role_frontline` and `role_network` to true or false.
-- `replace_note()`: delete a note's old chunks, add the new ones.
+- `replace_note()`: chunk the note first, then delete its old chunks and add the new ones. If chunking fails, the old chunks stay.
 - `remove_note()`: delete a removed note's chunks.
 - `report()`: print what happened.
-- `ingest(force=False)`: run the steps.
-- `main()`: read `--force`, call `ingest()`.
+- `ingest(force=False)`: run the steps. Takes optional folder arguments, which the tests use. Raises `IngestError` if it stops.
+- `main()`: read `--force`, call `ingest()`, print the message and exit 1 on `IngestError`.
 
 ## When it runs
 - Server starts: runs ingest. If ingest stops, the server does not start.
@@ -87,7 +89,8 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
 ## What Chroma stores
 - One entry per chunk:
   - text and its 384 numbers
-  - source note, section, part number
+  - source note, section, part and parts (for example 2 of 4)
+  - `repeat`: the text copied from the previous part, used to join parts at search time (to be added with retrieval)
   - the two role tags
   - the note's fingerprint
 - Cosine distance, model `all-MiniLM-L6-v2`.

@@ -36,6 +36,7 @@ What one chunk looks like when stored:
             Ask the customer to unplug the modem and router for 30 seconds...
   source:   slow-speeds
   section:  Step 2: Restart the equipment
+  part:     1 of 1
   roles:    role_frontline = true, role_network = true
 ```
 
@@ -48,7 +49,7 @@ What one chunk looks like when stored:
 | Max input | 256 tokens. Chroma cuts here, though the model allows 512 |
 | Short chunks | Padded with blank `[PAD]` tokens, which are ignored |
 | Counting tokens | Use the model's `tokenizer.json` with truncation and padding off. By default it pads every text to 128, so all chunks would look equal |
-| Our notes | 73 chunks, longest 114 tokens, none split |
+| Our notes (first ingest) | 73 chunks, longest 114 tokens, none split |
 
 ## Chroma, 256 and 254
 - **Chroma:** a local, open-source database that searches by meaning. It stores each chunk with its 384 numbers and labels (source, section, role tags), and runs the role filter inside the search.
@@ -84,6 +85,9 @@ What one chunk looks like when stored:
 - Overlap: at steps 2 to 4, each new part starts with the last unit of the previous part (one sentence, item, row or clause; the last 10 words at step 4). Step 1 has no overlap, because a paragraph break is a natural cut.
 - Whole units are packed together until the next one would not fit. A paragraph or sentence that fits is never cut just to fill the previous part.
 - Lists are split by item and tables by row. Each part of a table repeats the header row.
+- Every unit (sentence, list item, table row) that is itself too long goes further down the ladder: sentences, then clauses, then words.
+- The overlap is skipped when the repeated unit plus the next unit would not fit in the budget.
+- When a paragraph is split, line breaks inside it become single spaces.
 - Parts are labelled `(part 2 of 4)`: the 2nd of 4 parts of that one `##` section, not of the whole note.
 
 ## Examples
@@ -110,19 +114,23 @@ What one chunk looks like when stored:
 ## Notes that are not well formed
 - No `#` title: the file name is used as the title.
 - No `##` sections: the whole note is one section, headed by the title, and split as above.
+- Text between the `#` title and the first `##` becomes its own section, headed by the title, so nothing is lost.
 - These are handled, not errors.
 
 ## What still stops ingest
 - Access, not chunking: a note missing from `access.yaml`, or an entry with no note. This is the deny-by-default rule.
-- A chunk over 254 tokens after splitting. This cannot happen unless there is a bug, and it is checked as a safety net.
+- A chunk over 254 tokens after splitting, checked as a safety net. It can only happen with a bug, or with a single word with no spaces that is over 254 tokens on its own, which cannot be cut further.
 
 ## Sentence detection
 - A sentence ends at `.` `!` `?` plus whitespace, then a capital, digit, quote or bracket.
 - `e.g.`, `i.e.`, `vs.`, `approx.`, `min.`, `max.`, `no.` are protected. `2.4 GHz` is not cut.
 - It is rule-based, so an odd cut is possible. The overlap keeps the sentence whole in one part.
 
-## Left to retrieval
-- Overlap means two neighbouring parts can both match one search. Retrieval decides whether to keep one or merge them.
+## Neighbouring parts and retrieval
+- Overlap means two neighbouring parts can both match one search.
+- Each chunk records `repeat`: the exact text at the start of its body that copies the previous part (the overlap unit, and the header row for a table). It is empty for part 1 and for cuts between paragraphs.
+- Retrieval joins consecutive parts of one section into one chunk by removing `repeat`. See `docs/RETRIEVAL.md`.
+- Test: `repeat` is always an exact prefix of the chunk's body.
 
 ## Tests
 - No chunk is over the limit, counted in real tokens with padding off.
