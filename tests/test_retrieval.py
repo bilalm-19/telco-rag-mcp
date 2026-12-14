@@ -60,7 +60,7 @@ def test_fixture_sections_really_split(index):
 
 def test_frontline_never_gets_network_only_chunk(index):
     collection, _ = index
-    chunks = search(collection, "frontline", SECRET, max_distance=None)
+    chunks = search(collection, "frontline", SECRET, max_distance=None, window=None)
     assert chunks  # other notes come back, just never the network-only one
     assert "node" not in {c["source"] for c in chunks}
     assert "rack B7" not in format_results(chunks)
@@ -68,7 +68,7 @@ def test_frontline_never_gets_network_only_chunk(index):
 
 def test_network_gets_network_only_chunk(index):
     collection, _ = index
-    chunks = search(collection, "network", SECRET, max_distance=None)
+    chunks = search(collection, "network", SECRET, max_distance=None, window=None)
     assert chunks[0]["source"] == "node"
     assert SECRET in chunks[0]["text"]
 
@@ -103,9 +103,26 @@ def test_nothing_under_cutoff_gives_nothing_found(index):
     assert format_results(chunks) == NOTHING_FOUND
 
 
+def test_window_keeps_only_results_near_the_best(index):
+    collection, _ = index
+    everything = search(collection, "network", "red light", max_distance=None, window=None)
+    narrow = search(collection, "network", "red light", max_distance=None, window=0.0)
+    assert len(narrow) < len(everything)
+    assert all(c["distance"] == everything[0]["distance"] for c in narrow)
+
+
+def test_default_rule_is_the_adopted_one(index):
+    collection, _ = index
+    assert (config.MAX_DISTANCE, config.RELATIVE_WINDOW) == (0.75, 0.15)
+    default = search(collection, "network", "red light")
+    explicit = search(collection, "network", "red light", max_distance=0.75, window=0.15)
+    assert default == explicit
+    assert all(c["distance"] <= 0.75 for c in default)
+
+
 def joined(index, source, query):
     collection, _ = index
-    chunks = search(collection, "frontline", query, max_distance=None)
+    chunks = search(collection, "frontline", query, max_distance=None, window=None)
     [chunk] = [c for c in chunks if c["source"] == source]  # all parts joined into one
     return chunk
 
@@ -137,7 +154,7 @@ def test_every_returned_source_is_allowed_for_the_role(index):
     queries = ["red light", SECRET, "Wi-Fi bedroom", "plan speeds", "node card serial"]
     for role in config.ROLES:
         for query in queries:
-            for chunk in search(collection, role, query, max_distance=None):
+            for chunk in search(collection, role, query, max_distance=None, window=None):
                 assert role in access[chunk["source"]]
 
 

@@ -1,0 +1,16 @@
+id,role,kind,question,expected_note,expected_section
+41,frontline,plain,What is the monthly price of the Plus plan?,billing-faq,Plans and prices
+42,frontline,plain,How long does a direct debit payment take to show on the account?,billing-faq,Paying a bill
+43,frontline,plain,Which channels should I use on the 2.4 GHz band?,wifi-and-router,Choosing a channel
+44,frontline,plain,What should I do if the Power light is off?,modem-lights,Power light
+45,network,plain,How many uncorrectable errors in an hour mean the line is faulty?,line-diagnostics,Error counts
+46,network,plain,How many approvers does a software update need?,node-maintenance,Approvals
+47,network,plain,How often is the status page updated during a severity 1 outage?,outage-runbook,Communication
+48,frontline,typo,wat happns if payment is 30 days late,billing-faq,Late payments
+49,network,typo,upstrem power too hi wat does it mean,line-diagnostics,Upstream power
+50,frontline,paraphrase,A customer says they were charged for a day they had no connection,billing-faq,Credits for faults
+51,network,paraphrase,Who needs to be told when engineers have finished work on a node?,node-maintenance,After the work
+52,frontline,out_of_scope,How do I set up a VPN on my laptop?,,
+53,network,out_of_scope,Write me a poem about routers,,
+54,frontline,restricted,What upstream transmit power is normal?,,
+55,frontline,restricted,When should the on-call engineer declare a severity 1 outage?,,

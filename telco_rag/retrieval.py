@@ -24,10 +24,12 @@ def check_query(query):
     return query
 
 
-def search(collection, role, query, max_distance=config.MAX_DISTANCE):
+def search(collection, role, query, max_distance=config.MAX_DISTANCE,
+           window=config.RELATIVE_WINDOW):
     """Nearest chunks this role may see: [{"source", "section", "text", "distance"}, ...].
 
-    text starts with its label line (Title > Section). max_distance=None turns the cutoff off.
+    text starts with its label line (Title > Section). A result must be under max_distance
+    and within window of the best result; None turns either off (the eval does this).
     """
     if role not in config.ROLES:
         raise ValueError(f"unknown role '{role}'")
@@ -40,6 +42,9 @@ def search(collection, role, query, max_distance=config.MAX_DISTANCE):
             for doc, meta, dist in zip(found["documents"][0], found["metadatas"][0],
                                        found["distances"][0])
             if max_distance is None or dist <= max_distance]
+    if window is not None and hits:
+        best = hits[0]["distance"]  # Chroma returns the nearest first
+        hits = [h for h in hits if h["distance"] <= best + window]
     return join_parts(hits)
 
 

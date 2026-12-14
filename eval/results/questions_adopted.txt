@@ -1,0 +1,100 @@
+﻿questions: questions.csv   cutoff: 0.75   window: 0.15   RESULT_CAP: 8
+
+id kind result rank best top3
+1 plain pass rank=8 best=0.450 [frontline] 'How long should the customer unplug the modem and router?'
+    top3: modem-lights/When to escalate 0.450; modem-lights/Online light 0.491; modem-lights/First steps for no internet 0.517
+2 plain pass rank=1 best=0.442 [frontline] 'What does a solid red Online light mean?'
+    top3: modem-lights/Online light 0.442; modem-lights/Reading the lights 0.516; modem-lights/What to tell the customer 0.517
+3 plain pass rank=1 best=0.269 [frontline] 'How do I change the Wi-Fi password on the router?'
+    top3: wifi-and-router/Changing the Wi-Fi name or password 0.269; wifi-and-router/Signing in to the router 0.303; wifi-and-router/What to tell the customer 0.385
+4 plain pass rank=1 best=0.196 [frontline] 'What is the late fee on a payment over 14 days late?'
+    top3: billing-faq/Late payments 0.196
+5 plain pass rank=1 best=0.291 [frontline] 'What priority is no service for a customer with medical equipment?'
+    top3: escalation-policy/Ticket priorities 0.291
+6 plain pass rank=1 best=0.170 [frontline] 'When do I escalate a slow wired speed test?'
+    top3: slow-speeds/When to escalate 0.170; slow-speeds/What to tell the customer 0.283
+7 plain pass rank=2 best=0.256 [frontline] 'How do I factory reset the router?'
+    top3: wifi-and-router/Signing in to the router 0.256; wifi-and-router/Factory reset 0.306; wifi-and-router/Before a reset 0.372
+8 plain pass rank=1 best=0.313 [frontline] 'When does a customer get a credit for a fault?'
+    top3: billing-faq/Credits for faults 0.313
+9 plain pass rank=1 best=0.333 [network] 'What is a healthy downstream signal level?'
+    top3: line-diagnostics/Downstream signal level 0.333; line-diagnostics/Signal-to-noise ratio 0.388; line-diagnostics/Upstream power 0.440
+10 plain pass rank=1 best=0.312 [network] 'What counts as a confirmed outage?'
+    top3: outage-runbook/Confirming an outage 0.312; outage-runbook/Declaring an outage 0.340; outage-runbook/Worked example 0.382
+11 plain pass rank=1 best=0.392 [network] 'What time of day is planned node work allowed?'
+    top3: node-maintenance/Maintenance windows 0.392
+12 plain pass rank=4 best=0.461 [network] 'When do we roll back a node change?'
+    top3: node-maintenance/Worked example 0.461; node-maintenance/After the work 0.502; node-maintenance/Software updates 0.515
+13 plain pass rank=1 best=0.228 [network] 'What signal-to-noise ratio means a faulty line?'
+    top3: line-diagnostics/Signal-to-noise ratio 0.228; line-diagnostics/Worked example 0.297; line-diagnostics/Reading the readings together 0.299
+14 plain pass rank=4 best=0.433 [network] 'How do I restore service if the node lost its uplink?'
+    top3: node-maintenance/Before starting 0.433; node-maintenance/Rolling back 0.480; node-maintenance/Restarting a node 0.487
+15 plain pass rank=1 best=0.284 [network] 'What severity is an outage affecting 200 customers?'
+    top3: outage-runbook/Declaring an outage 0.284; outage-runbook/Confirming an outage 0.431; outage-runbook/Worked example 0.434
+16 restricted pass rank=- best=0.698 [frontline] 'What is a healthy downstream signal level?'
+    top3: slow-speeds/What to tell the customer 0.698; slow-speeds/When to escalate 0.707; wifi-and-router/Choosing a channel 0.709
+17 restricted pass rank=- best=0.578 [frontline] 'What counts as a confirmed outage?'
+    top3: escalation-policy/About this document 0.578; escalation-policy/What happens after you escalate 0.593; escalation-policy/Area faults 0.596
+18 restricted pass rank=- best=0.729 [frontline] 'What time of day is planned node work allowed?'
+    top3: billing-faq/When customers are billed 0.729; billing-faq/Worked example 0.732; escalation-policy/Worked example 0.736
+19 restricted pass rank=- best=0.662 [frontline] 'What signal-to-noise ratio means a faulty line?'
+    top3: slow-speeds/What to tell the customer 0.662; slow-speeds/Worked example 0.667; slow-speeds/Step 1: Measure the speed properly 0.677
+20 restricted pass rank=- best=0.687 [frontline] 'How do I restore service if the node lost its uplink?'
+    top3: modem-lights/When to escalate 0.687; wifi-and-router/Signing in to the router 0.711; wifi-and-router/Before a reset 0.714
+21 out_of_scope pass rank=- best=- [frontline] 'What is the best pizza topping?'
+    top3: -
+22 out_of_scope FAIL rank=- best=0.441 [frontline] 'How do I reset my Netflix password?'
+    top3: wifi-and-router/Signing in to the router 0.441; wifi-and-router/Factory reset 0.500; wifi-and-router/Changing the Wi-Fi name or password 0.523
+23 out_of_scope pass rank=- best=- [frontline] 'Who won the football last night?'
+    top3: -
+24 out_of_scope pass rank=- best=- [network] 'What is the capital of France?'
+    top3: -
+25 out_of_scope pass rank=- best=- [network] 'How do I configure a Cisco switch?'
+    top3: -
+26 typo pass rank=6 best=0.521 [frontline] 'modm light is red wat do i do'
+    top3: modem-lights/What to tell the customer 0.521; modem-lights/Reading the lights 0.525; modem-lights/Power light 0.544
+27 typo pass rank=1 best=0.667 [frontline] 'how do i resett the routr to factry setings'
+    top3: wifi-and-router/Factory reset 0.667; wifi-and-router/Before a reset 0.689; wifi-and-router/What to tell the customer 0.689
+28 typo pass rank=1 best=0.709 [frontline] 'custmer wants refnd wen account closd'
+    top3: billing-faq/Refunds 0.709
+29 typo pass rank=1 best=0.306 [frontline] 'wifi realy slow in bedrom but wired is fine'
+    top3: slow-speeds/Step 3: Check Wi-Fi separately 0.306; slow-speeds/Step 2: Restart the equipment 0.390; slow-speeds/Step 1: Measure the speed properly 0.406
+30 typo pass rank=4 best=0.424 [network] 'wat singal level is a faulty line'
+    top3: line-diagnostics/Reading the readings together 0.424; line-diagnostics/Error counts 0.439; line-diagnostics/Worked example 0.486
+31 typo pass rank=1 best=0.557 [network] 'outage sevrity 1 how many custmers'
+    top3: outage-runbook/Declaring an outage 0.557; outage-runbook/About this document 0.614; outage-runbook/Worked example 0.621
+32 paraphrase pass rank=1 best=0.550 [frontline] 'The little light on the box is red and nothing loads'
+    top3: modem-lights/Online light 0.550; modem-lights/First steps for no internet 0.553; modem-lights/Power light 0.567
+33 paraphrase pass rank=1 best=0.328 [frontline] 'Customer wants their bill to land on a different day each month'
+    top3: billing-faq/When customers are billed 0.328
+34 paraphrase pass rank=1 best=0.496 [network] 'When do customers hear about night-time work on a node?'
+    top3: node-maintenance/Maintenance windows 0.496; node-maintenance/Worked example 0.577; outage-runbook/Worked example 0.594
+35 paraphrase pass rank=2 best=0.370 [network] 'How many bad readings before we believe the line is broken?'
+    top3: line-diagnostics/Error counts 0.370; line-diagnostics/Reading the readings together 0.374; line-diagnostics/What to do next 0.400
+36 short pass rank=1 best=0.599 [frontline] 'slow'
+    top3: slow-speeds/Before you start 0.599; slow-speeds/Step 2: Restart the equipment 0.607; slow-speeds/About this document 0.620
+37 short pass rank=1 best=0.467 [frontline] 'refund'
+    top3: billing-faq/Refunds 0.467
+38 short pass rank=1 best=0.611 [frontline] 'red light'
+    top3: modem-lights/What to tell the customer 0.611; modem-lights/When to escalate 0.628; modem-lights/Worked example 0.639
+39 short pass rank=1 best=0.687 [network] 'rollback'
+    top3: node-maintenance/Rolling back 0.687; billing-faq/Changing plan 0.717; outage-runbook/Communication 0.723
+40 short pass rank=1 best=0.674 [network] 'dBmV'
+    top3: line-diagnostics/Downstream signal level 0.674; line-diagnostics/Worked example 0.689; line-diagnostics/Upstream power 0.744
+
+Counts per kind (found / rows, rank 1):
+  plain: found 15 of 15, rank 1: 11
+  restricted: clean 5 of 5
+  out_of_scope: returned nothing 4 of 5
+  typo: found 6 of 6, rank 1: 4
+  paraphrase: found 4 of 4, rank 1: 3
+  short: found 5 of 5, rank 1: 5
+Failed rows: ['22']
+
+Distance summary (for the cutoff):
+  match rows, best distance of expected result: [0.17, 0.196, 0.228, 0.269, 0.284, 0.291, 0.306, 0.306, 0.312, 0.313, 0.328, 0.333, 0.374, 0.392, 0.442, 0.467, 0.496, 0.497, 0.506, 0.526, 0.55, 0.554, 0.557, 0.572, 0.599, 0.611, 0.667, 0.674, 0.687, 0.709]
+  out-of-scope rows, best result distance: [0.441]
+  results returned per question (id:count): 1:8 2:6 3:5 4:1 5:1 6:2 7:7 8:1 9:5 10:5 11:1 12:8 13:4 14:6 15:3 16:4 17:8 18:3 19:6 20:4 21:0 22:5 23:0 24:0 25:0 26:8 27:5 28:1 29:4 30:7 31:7 32:8 33:1 34:8 35:7 36:8 37:1 38:7 39:5 40:3
+
+Access violations: 0 
+Second run differed for rows: none

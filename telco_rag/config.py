@@ -19,6 +19,8 @@ MAX_TOKENS = 254
 
 # Search settings (docs/RETRIEVAL.md).
 MAX_QUERY_CHARS = 500
-RESULT_CAP = 8  # PLACEHOLDER: set from the eval run, just above the usual number of matches
-# PLACEHOLDER, NOT TUNED: None turns the cutoff off. The eval measures distances and sets it.
-MAX_DISTANCE = None
+RESULT_CAP = 8
+# A result must be under the ceiling AND within the window of the best result.
+# Chosen on eval/questions.csv, checked once on eval/questions_holdout.csv (see the decision log).
+MAX_DISTANCE = 0.75
+RELATIVE_WINDOW = 0.15

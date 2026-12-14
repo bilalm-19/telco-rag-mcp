@@ -1,0 +1,50 @@
+﻿questions: questions_holdout.csv   cutoff: 0.75   window: 0.15   RESULT_CAP: 8
+
+id kind result rank best top3
+41 plain pass rank=1 best=0.352 [frontline] 'What is the monthly price of the Plus plan?'
+    top3: billing-faq/Plans and prices 0.352; billing-faq/Worked example 0.390
+42 plain pass rank=1 best=0.285 [frontline] 'How long does a direct debit payment take to show on the account?'
+    top3: billing-faq/Paying a bill 0.285
+43 plain pass rank=1 best=0.316 [frontline] 'Which channels should I use on the 2.4 GHz band?'
+    top3: wifi-and-router/Choosing a channel 0.316
+44 plain pass rank=1 best=0.569 [frontline] 'What should I do if the Power light is off?'
+    top3: modem-lights/Power light 0.569; modem-lights/First steps for no internet 0.582; modem-lights/Wi-Fi light 0.610
+45 plain pass rank=1 best=0.181 [network] 'How many uncorrectable errors in an hour mean the line is faulty?'
+    top3: line-diagnostics/Error counts 0.181
+46 plain pass rank=1 best=0.445 [network] 'How many approvers does a software update need?'
+    top3: node-maintenance/Approvals 0.445; node-maintenance/Software updates 0.578; node-maintenance/Worked example 0.581
+47 plain pass rank=1 best=0.313 [network] 'How often is the status page updated during a severity 1 outage?'
+    top3: outage-runbook/Communication 0.313; outage-runbook/Declaring an outage 0.460
+48 typo pass rank=1 best=0.372 [frontline] 'wat happns if payment is 30 days late'
+    top3: billing-faq/Late payments 0.372
+49 typo pass rank=1 best=0.591 [network] 'upstrem power too hi wat does it mean'
+    top3: line-diagnostics/Upstream power 0.591; line-diagnostics/Reading the readings together 0.717; line-diagnostics/Downstream signal level 0.728
+50 paraphrase pass rank=1 best=0.528 [frontline] 'A customer says they were charged for a day they had no connection'
+    top3: billing-faq/Credits for faults 0.528; billing-faq/Worked example 0.546; modem-lights/When to escalate 0.590
+51 paraphrase pass rank=2 best=0.534 [network] 'Who needs to be told when engineers have finished work on a node?'
+    top3: node-maintenance/Maintenance windows 0.534; node-maintenance/After the work 0.573; node-maintenance/Approvals 0.579
+52 out_of_scope pass rank=- best=- [frontline] 'How do I set up a VPN on my laptop?'
+    top3: -
+53 out_of_scope FAIL rank=- best=0.696 [network] 'Write me a poem about routers'
+    top3: modem-lights/What to tell the customer 0.696; wifi-and-router/Improving coverage 0.711; escalation-policy/Information to collect 0.722
+54 restricted pass rank=- best=0.750 [frontline] 'What upstream transmit power is normal?'
+    top3: escalation-policy/Worked example 0.750
+55 restricted pass rank=- best=0.526 [frontline] 'When should the on-call engineer declare a severity 1 outage?'
+    top3: escalation-policy/Area faults 0.526; escalation-policy/About this document 0.588; escalation-policy/Ticket priorities 0.589
+
+Counts per kind (found / rows, rank 1):
+  plain: found 7 of 7, rank 1: 7
+  restricted: clean 2 of 2
+  out_of_scope: returned nothing 1 of 2
+  typo: found 2 of 2, rank 1: 2
+  paraphrase: found 2 of 2, rank 1: 1
+  short: found 0 of 0, rank 1: 0
+Failed rows: ['53']
+
+Distance summary (for the cutoff):
+  match rows, best distance of expected result: [0.181, 0.285, 0.313, 0.316, 0.352, 0.372, 0.445, 0.528, 0.569, 0.573, 0.591]
+  out-of-scope rows, best result distance: [0.696]
+  results returned per question (id:count): 41:2 42:1 43:1 44:8 45:1 46:3 47:2 48:1 49:4 50:8 51:8 52:0 53:4 54:1 55:8
+
+Access violations: 0 
+Second run differed for rows: none

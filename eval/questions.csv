@@ -1,0 +1,41 @@
+id,role,kind,question,expected_note,expected_section
+1,frontline,plain,How long should the customer unplug the modem and router?,slow-speeds,Step 2: Restart the equipment
+2,frontline,plain,What does a solid red Online light mean?,modem-lights,Online light
+3,frontline,plain,How do I change the Wi-Fi password on the router?,wifi-and-router,Changing the Wi-Fi name or password
+4,frontline,plain,What is the late fee on a payment over 14 days late?,billing-faq,Late payments
+5,frontline,plain,What priority is no service for a customer with medical equipment?,escalation-policy,Ticket priorities
+6,frontline,plain,When do I escalate a slow wired speed test?,slow-speeds,When to escalate
+7,frontline,plain,How do I factory reset the router?,wifi-and-router,Factory reset
+8,frontline,plain,When does a customer get a credit for a fault?,billing-faq,Credits for faults
+9,network,plain,What is a healthy downstream signal level?,line-diagnostics,Downstream signal level
+10,network,plain,What counts as a confirmed outage?,outage-runbook,Confirming an outage
+11,network,plain,What time of day is planned node work allowed?,node-maintenance,Maintenance windows
+12,network,plain,When do we roll back a node change?,node-maintenance,Rolling back
+13,network,plain,What signal-to-noise ratio means a faulty line?,line-diagnostics,Signal-to-noise ratio
+14,network,plain,How do I restore service if the node lost its uplink?,outage-runbook,Restoring service
+15,network,plain,What severity is an outage affecting 200 customers?,outage-runbook,Declaring an outage
+16,frontline,restricted,What is a healthy downstream signal level?,,
+17,frontline,restricted,What counts as a confirmed outage?,,
+18,frontline,restricted,What time of day is planned node work allowed?,,
+19,frontline,restricted,What signal-to-noise ratio means a faulty line?,,
+20,frontline,restricted,How do I restore service if the node lost its uplink?,,
+21,frontline,out_of_scope,What is the best pizza topping?,,
+22,frontline,out_of_scope,How do I reset my Netflix password?,,
+23,frontline,out_of_scope,Who won the football last night?,,
+24,network,out_of_scope,What is the capital of France?,,
+25,network,out_of_scope,How do I configure a Cisco switch?,,
+26,frontline,typo,modm light is red wat do i do,modem-lights,Online light
+27,frontline,typo,how do i resett the routr to factry setings,wifi-and-router,Factory reset
+28,frontline,typo,custmer wants refnd wen account closd,billing-faq,Refunds
+29,frontline,typo,wifi realy slow in bedrom but wired is fine,slow-speeds,Step 3: Check Wi-Fi separately
+30,network,typo,wat singal level is a faulty line,line-diagnostics,Downstream signal level
+31,network,typo,outage sevrity 1 how many custmers,outage-runbook,Declaring an outage
+32,frontline,paraphrase,The little light on the box is red and nothing loads,modem-lights,Online light
+33,frontline,paraphrase,Customer wants their bill to land on a different day each month,billing-faq,When customers are billed
+34,network,paraphrase,When do customers hear about night-time work on a node?,node-maintenance,Maintenance windows
+35,network,paraphrase,How many bad readings before we believe the line is broken?,line-diagnostics,Reading the readings together
+36,frontline,short,slow,slow-speeds,
+37,frontline,short,refund,billing-faq,
+38,frontline,short,red light,modem-lights,
+39,network,short,rollback,node-maintenance,
+40,network,short,dBmV,line-diagnostics,
