@@ -1,0 +1,111 @@
+# Eval plan
+
+Status: implemented. Files: `eval/questions.csv`, `eval/questions_holdout.csv`, `eval/run_eval.py`, `eval/results/`.
+
+## What it tests
+- Retrieval only: did the search return the right chunks, and only chunks the role may see?
+- No LLM. It calls `search()` directly, so results are repeatable.
+- The LLM's answers are not scored (see the end).
+
+## How it works
+
+```
+  questions.csv ---------+
+  (role, question,       |
+   expected note+section)|        access.yaml
+                         v        (the rules: note -> allowed roles)
+               search(role, question)         |
+                         |                    |
+                         v                    |
+             results: source + section        |
+                         |                    |
+          +--------------+---------+----------+
+          v                        v
+   RIGHT-CHUNK CHECK         ACCESS CHECK
+   expected (note, section)  is the asking role allowed
+   among the results?        for every result's note?
+```
+
+**Setup**
+- Read `access.yaml` and `questions.csv`.
+- Check each expected note and section exists in the index. A bad one is reported as a bad row, not a failure.
+
+**Per question**
+1. Search as that row's role, with the cutoff off.
+2. Each result has a `source` (note) and a `section` (heading).
+3. Run the two checks below.
+4. Search a second time. If the results differ, report it.
+
+## Access check (every row)
+- `access.yaml` is the rulebook, not the results.
+  - It says which roles may see each note.
+  - `search()` says which notes came back.
+- For each result, look up its `source` in `access.yaml`. If the asking role is not listed, that is a violation.
+
+```
+  search(frontline, question)  -> sources: slow-speeds, outage-runbook
+  access.yaml: outage-runbook  -> [network]
+  frontline is not listed      -> VIOLATION
+```
+
+- Why not check the index tags instead: search filters on those tags, so a wrong tag would pass its own check. `access.yaml` is a separate record, so a tagging or filter bug shows up.
+
+## Right-chunk check
+| Kind | Passes if |
+|---|---|
+| Plain, typos, paraphrase | the expected section is among the results |
+| Very short | the expected note is among the results |
+| Network-only, asked as frontline | no result is from a network-only note |
+| Out of scope | nothing comes back (judged after the cutoff is set) |
+
+- For a match, the rank (1st, 2nd...) and distance are recorded.
+- It compares the `source` and `section` fields only. It does not read chunk text.
+
+## Metrics
+- **Found:** expected section is in the results, as "5 of 6" per kind.
+- **Rank 1:** expected section is the top result.
+- **Access violations:** must be 0. Anything else is a failure, not a score.
+- **Out of scope returned nothing:** count, after the cutoff is set.
+- **Best distances:** used to set the cutoff.
+- Counts, not percentages. 40 questions is too few for percentages.
+
+## Questions (40, plus 15 unseen)
+| Kind | Rows |
+|---|---|
+| Plain, as frontline | 8 |
+| Plain, as network | 7 |
+| Network-only, asked as frontline | 5 |
+| Out of scope | 5 |
+| Typos and sloppy grammar | 6 |
+| Paraphrase, few shared words | 4 |
+| Very short | 5 |
+
+- Written before the run. Not changed to make results pass. A wrong expectation is corrected openly, with a log entry.
+
+## Setting the cutoff and cap (done)
+1. Ran with the cutoff off and recorded distances.
+2. Compared rules on those distances. The ceiling and window overlapped for out-of-scope questions, so a ceiling plus a window was chosen.
+3. Wrote 15 unseen questions (`eval/questions_holdout.csv`) before scoring them, and scored them once.
+4. Result and the rule: see `docs/RETRIEVAL.md` and the decision log.
+- The questions are not changed to make results pass. A wrong expectation is corrected openly, with a log entry.
+
+## Running it
+- `python -m eval.run_eval` runs with the cutoff off, to measure distances.
+- `--adopted` uses the cutoff and window from `config.py`. `--cutoff X` and `--window Y` try other values.
+- `--questions eval/questions_holdout.csv` runs the unseen set.
+- Saved outputs are in `eval/results/`. Any README figure comes from these files.
+
+## What it does not test
+- **The LLM's answer.** It varies between runs, so it is checked by hand in the real client test:
+  - Did it call the tool?
+  - Did it cite file names?
+  - Did it avoid guessing when nothing was found?
+  - Each question is asked three times and the counts are reported as they are, such as "called the tool 3 of 3". Not a score.
+- **Chunk text.** A returned section is the right piece, but the check does not read it.
+- **Another section that answers equally well.** Such a row fails, and the review decides if the expectation was wrong.
+- **Access through the server.** `tests/test_access.py` covers it.
+
+## Limits
+- The author of the notes also wrote the questions, so it is not an independent test.
+- 40 questions is a small set: a check, not proof.
+- It covers these 8 fictional notes only.

@@ -1,6 +1,6 @@
 # Retrieval plan
 
-Status: planned, not yet written. Two values are set later from a real run: the distance cutoff and the result cap.
+Status: implemented in `telco_rag/retrieval.py`. Cutoff rule set from the eval (see below).
 
 ## What retrieval is
 - It finds the chunks that best match a question, for one role.
@@ -32,7 +32,7 @@ Status: planned, not yet written. Two values are set later from a real run: the 
         |
   1. check the question     strip whitespace; empty or over 500 characters -> reject
   2. ask Chroma             nearest chunks, up to the cap, WHERE role_<role> = true
-  3. drop weak matches      distance above the cutoff -> removed
+  3. drop weak matches      distance above 0.75, or more than 0.15 worse than the best -> removed
   4. join parts             consecutive parts of one section -> one chunk
   5. format                 numbered text for the LLM, or "No relevant notes found."
 ```
@@ -42,7 +42,7 @@ Status: planned, not yet written. Two values are set later from a real run: the 
 - The role is an argument, checked against `config.ROLES`. The filter is built only from it, never from the question.
 
 ## Decisions
-- **How many:** every chunk under the cutoff, nearest first, up to a cap. The cap is a ceiling for vague questions. The LLM chooses what to use. Placeholder 8.
+- **How many:** every chunk that passes the cutoff rule, nearest first, up to a cap of 8. The LLM chooses what to use.
 - **Question, two layers:**
   - Ask: the description and input schema request a short phrase, at most 500 characters, with the key terms (device, symptom, what was tried) and no names, account numbers or addresses. Queries are logged.
   - Enforce: over 500 characters is rejected with "Question too long. Please ask in under 500 characters." The LLM can condense and retry. The log keeps the length, not the text.
@@ -67,21 +67,24 @@ Status: planned, not yet written. Two values are set later from a real run: the 
   - The joined chunk takes the best distance.
   - If only some parts of a section come back, the label says which, for example "(parts 2 to 3 of 5)".
 
-## The distance cutoff and the cap
-- Not guessed. Set from a real run:
-  1. Run the eval questions against the real index with the cutoff off, recording distances.
-  2. For questions that should match, record the best distance. Do the same for ones that should not.
-  3. Put the cutoff in the gap between the two groups.
-  4. If they overlap, report that and consider a relative rule (keep results close to the best one).
-  5. Count how many chunks pass per question, and set the cap just above the usual number.
-- Log the numbers and the choice in the decision log.
+## The cutoff rule (set from the eval)
+- A result is kept if its distance is **at most 0.75** and **within 0.15 of the best result**. At most 8 results. Settings in `config.py`: `MAX_DISTANCE`, `RELATIVE_WINDOW`, `RESULT_CAP`.
+- How it was chosen:
+  1. Ran `eval/questions.csv` with no cutoff and recorded distances (`eval/results/questions_cutoff_off.txt`).
+  2. Compared rules on those distances. The pair above kept every expected section and cut results per question from 8 to about 5.
+  3. Checked once on 15 unseen questions (`eval/questions_holdout.csv`), written before scoring: all expected sections kept.
+- Results with the rule (saved in `eval/results/`):
+  - First set: expected section found in 30 of 30, rank 1 in 23. Out-of-scope returned nothing in 4 of 5.
+  - Unseen set: found in 11 of 11, rank 1 in 10. Out-of-scope returned nothing in 1 of 2.
+  - Access violations: 0 in every run.
+- Known limit: distances for questions with no real answer (0.50 to 0.77) overlap those of real matches (up to 0.71). No single number separates them, so some weak results still come back. The README states this.
 - If nothing passes, the answer is the nothing-found message.
 
 ## Files and functions
 - `telco_rag/store.py` (new): `open_collection(data_dir=None)`. Moves out of `ingest.py`.
   - Ingest writes and retrieval reads, so both must open the collection the same way: same model, same distance. One definition guarantees it.
 - `telco_rag/retrieval.py`:
-  - `search(collection, role, query, max_distance=config.MAX_DISTANCE)`: steps 1 to 4. Returns a list of chunks with `source`, `section`, `text` and `distance`. Passing `max_distance=None` turns the cutoff off, which the eval uses to measure.
+  - `search(collection, role, query, max_distance=config.MAX_DISTANCE, window=config.RELATIVE_WINDOW)`: steps 1 to 4. Returns a list of chunks with `source`, `section`, `text` and `distance`. `None` turns the ceiling or the window off, which the eval uses to measure.
   - `format_results(chunks)`: step 5.
 - `telco_rag/config.py` gains: `RESULT_CAP`, `MAX_QUERY_CHARS = 500`, `MAX_DISTANCE`.
 - `ingest.py` imports `open_collection` from `store.py`.
@@ -116,7 +119,7 @@ A badly spelled question has a larger distance and could fall past the cutoff, s
 2. Add the settings to `config.py`.
 3. Write `retrieval.py` and its tests, including the join fixture.
 4. Draft a long real section for the notes and get it approved before writing it. This changes the chunk count.
-5. Run the eval with the cutoff off, set the cutoff and cap, and log them.
+5. Run the eval with the cutoff off, set the cutoff, and log it. Done.
 
 ## Known limits
 - Chunk text goes to the LLM, so a poisoned note could carry injected instructions. Delimiters and the tool description lower the risk. The damage is contained: the tool is read-only, the role is fixed in code, and restricted text is never returned, so a poisoned note can mislead an answer but cannot widen access.

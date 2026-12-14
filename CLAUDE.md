@@ -36,6 +36,7 @@ Concepts used:
 - `docs/CHUNKING.md`       how notes are cut into chunks
 - `docs/INGEST.md`         what ingest does, its files and functions
 - `docs/RETRIEVAL.md`      how a question is answered from the index
+- `docs/EVAL.md`           how retrieval is checked: questions, metrics, cutoff
 - `README.md`, `AGENT_CARD.md`   written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
 
