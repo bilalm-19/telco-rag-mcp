@@ -49,7 +49,8 @@ def test_real_notes_one_chunk_per_section():
         text = path.read_text(encoding="utf-8")
         chunks = chunk_note(path.stem, text)
         check_limits(chunks)
-        assert len(chunks) == len(re.findall(r"(?m)^## ", text))
+        # One chunk per "##" section, or several parts if a section is long.
+        assert sum(c["part"] == 1 for c in chunks) == len(re.findall(r"(?m)^## ", text))
 
 
 def test_short_section_is_one_chunk_with_prefix():

@@ -141,9 +141,9 @@ def test_real_notes_in_a_temp_copy(tmp_path):
     summary = ingest(vault_dir=vault, access_file=tmp_path / "access.yaml",
                      data_dir=tmp_path / "data")
     assert len(summary["rebuilt"]) == 8
-    # The real notes are short, so one chunk per "##" section (73 when written).
+    # Every "##" section has a part 1; long sections add more parts.
     sections = sum(p.read_text(encoding="utf-8").count("\n## ") for p in vault.glob("*.md"))
-    assert open_collection(tmp_path / "data").count() == sections
+    assert len(open_collection(tmp_path / "data").get(where={"part": 1})["ids"]) == sections
     network_only = {"outage-runbook", "line-diagnostics", "node-maintenance"}
     frontline = open_collection(tmp_path / "data").get(where={"role_frontline": True})
     assert not {m["source"] for m in frontline["metadatas"]} & network_only
