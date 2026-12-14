@@ -5,7 +5,8 @@ import pytest
 
 from telco_rag import config
 from telco_rag.fingerprint import index_matches_files
-from telco_rag.ingest import IngestError, ingest, open_collection
+from telco_rag.ingest import IngestError, ingest
+from telco_rag.store import open_collection
 
 NOTES = {
     "alpha": "# Alpha\n## One\nFirst section.\n## Two\nSecond section.\n## Three\nThird.",
@@ -48,7 +49,7 @@ def test_first_run_builds_every_note_with_counts_and_tags(setup):
     for meta in chunks_of(paths, "alpha")["metadatas"]:
         assert meta["role_frontline"] is True and meta["role_network"] is True
     meta = chunks_of(paths, "beta")["metadatas"][0]
-    assert (meta["section"], meta["part"], meta["parts"]) == ("One", 1, 1)
+    assert (meta["section"], meta["part"], meta["parts"], meta["repeat"]) == ("One", 1, 1, "")
     assert index_matches_files(open_collection(paths["data_dir"]),
                                paths["vault_dir"], paths["access_file"])
 

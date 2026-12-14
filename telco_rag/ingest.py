@@ -8,27 +8,16 @@ import argparse
 import sys
 from pathlib import Path
 
-import chromadb
 import yaml
-from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 
 from telco_rag import config
 from telco_rag.chunking import chunk_note
 from telco_rag.fingerprint import compute_fingerprints, indexed_fingerprints
+from telco_rag.store import open_collection
 
 
 class IngestError(Exception):
     """Ingest stopped; the message names the note at fault."""
-
-
-def open_collection(data_dir=None):
-    """Open (or create) the Chroma collection with our model and cosine distance."""
-    client = chromadb.PersistentClient(path=str(data_dir or config.DATA_DIR))
-    return client.get_or_create_collection(
-        config.COLLECTION,
-        embedding_function=ONNXMiniLM_L6_V2(),
-        configuration={"hnsw": {"space": "cosine"}},
-    )
 
 
 def load_access(access_file=None):
@@ -82,7 +71,7 @@ def replace_note(collection, name, text, roles, fingerprint):
         ids=[f"{name}:{i}" for i in range(len(chunks))],
         documents=[c["text"] for c in chunks],
         metadatas=[{"source": name, "section": c["section"], "part": c["part"],
-                    "parts": c["parts"], **tags, "note_fingerprint": fingerprint}
+                    "parts": c["parts"], "repeat": c["repeat"], **tags, "note_fingerprint": fingerprint}
                    for c in chunks],
     )
     return len(chunks)

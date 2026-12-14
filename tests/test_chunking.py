@@ -55,7 +55,7 @@ def test_real_notes_one_chunk_per_section():
 def test_short_section_is_one_chunk_with_prefix():
     chunks = chunk_note("x", note("Step 2: Restart", "Unplug the modem for 30 seconds."))
     assert chunks == [{"text": "Test note > Step 2: Restart\nUnplug the modem for 30 seconds.",
-                       "section": "Step 2: Restart", "part": 1, "parts": 1}]
+                       "section": "Step 2: Restart", "part": 1, "parts": 1, "repeat": ""}]
 
 
 def test_long_paragraph_splits_by_paragraph_then_sentence_with_overlap():
@@ -170,6 +170,60 @@ def test_subheadings_stay_in_their_section():
     chunks = chunk_note("x", "# T\n## A\none\n### A1\ntwo\n## B\nthree")
     assert [c["section"] for c in chunks] == ["A", "B"]
     assert "### A1\ntwo" in chunks[0]["text"]
+
+
+def check_repeats(chunks):
+    """repeat is an exact prefix of the body, and the previous part ends with its copied text."""
+    assert chunks[0]["repeat"] == ""
+    for prev, c in zip(chunks, chunks[1:]):
+        assert body(c).startswith(c["repeat"])
+        if not c["repeat"].startswith("|"):  # table repeats are checked in their own test
+            assert body(prev).endswith(c["repeat"])
+
+
+def test_repeat_is_empty_for_single_part_sections():
+    chunks = chunk_note("x", note("A", "Short.") + "\n## B\nAlso short.")
+    assert [c["repeat"] for c in chunks] == ["", ""]
+
+
+def test_repeat_for_sentence_split_and_paragraph_cut():
+    chunks = chunk_note("x", note("Patchy Wi-Fi", "\n\n".join([P1, P2, P3])))
+    check_repeats(chunks)
+    # Inside P2 the repeat is the overlap sentence; at the paragraph cuts it is empty.
+    assert chunks[1]["repeat"] == ""  # P2 starts after a paragraph break
+    assert any(c["repeat"] for c in chunks)
+    assert chunks[-1]["repeat"] == ""  # P3 follows a paragraph break
+    for c in chunks:
+        if c["repeat"]:
+            assert c["repeat"] in _sentences(P2)
+
+
+def test_repeat_for_table_split_includes_header_and_overlap_row():
+    header = "| Plan | Speed | Notes |\n|---|---|---|"
+    rows = [f"| Plan {i} | {i * 10} Mbps | Suitable for a small household with light use |"
+            for i in range(1, 31)]
+    chunks = chunk_note("x", note("Plans", header + "\n" + "\n".join(rows)))
+    assert len(chunks) > 1
+    check_repeats(chunks)
+    assert chunks[0]["repeat"] == ""
+    for prev, c in zip(chunks, chunks[1:]):
+        assert c["repeat"] == header + "\n" + body(prev).split("\n")[-1]
+
+
+def test_repeat_for_list_and_word_splits():
+    items = "\n".join(f"- Item {i}: check the cable at port {i} and note it." for i in range(1, 31))
+    words = " ".join(f"w{i}" for i in range(400))
+    for text in (items, words):
+        chunks = chunk_note("x", note("Long", text))
+        assert len(chunks) > 1
+        check_repeats(chunks)
+        assert all(c["repeat"] for c in chunks[1:])
+
+
+def test_paragraphs_packed_whole_have_empty_repeat():
+    para = " ".join(["The modem keeps a log of every restart and signal drop."] * 12)
+    chunks = chunk_note("x", note("Logs", f"{para}\n\n{para}"))
+    assert [c["repeat"] for c in chunks] == ["", ""]
 
 
 def test_safety_check_raises_on_unsplittable_text():

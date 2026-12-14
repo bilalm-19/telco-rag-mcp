@@ -118,13 +118,17 @@ def _overlap(part):
 
 
 def _pack(pieces, budget):
-    """Pack pieces into parts; each part starts with the tail of the one before."""
+    """Pack pieces into parts; each part starts with the tail of the one before.
+
+    Returns [(part, number of leading pieces that are overlap), ...].
+    """
     parts, i = [], 0
     while i < len(pieces):
-        part = _overlap(parts[-1]) if parts else []
+        part = _overlap(parts[-1][0]) if parts else []
         used = sum(p[2] for p in part)
         if part and used + pieces[i][2] > budget:
             part, used = [], 0  # the overlap would leave no room for new text
+        n_overlap = len(part)
         start = i
         while i < len(pieces) and (used + pieces[i][2] <= budget or i == start):
             # i == start: always take one new piece so the loop ends;
@@ -132,7 +136,7 @@ def _pack(pieces, budget):
             part.append(pieces[i])
             used += pieces[i][2]
             i += 1
-        parts.append(part)
+        parts.append((part, n_overlap))
     return parts
 
 
@@ -156,7 +160,10 @@ def _line_units(lines):
 
 
 def _split_paragraph(para, budget):
-    """Split one paragraph that is over budget (ladder steps b to d)."""
+    """Split one paragraph that is over budget (ladder steps b to d).
+
+    Returns [(text, repeat), ...]; repeat is the start of text copied from the part before.
+    """
     lines = para.splitlines()
     head = ""
     if len(lines) > 2 and lines[0].lstrip().startswith("|") and TABLE_RULE.match(lines[1]):
@@ -169,55 +176,72 @@ def _split_paragraph(para, budget):
     else:
         pieces = _pieces(para, "", budget, 0)
     prefix = head + "\n" if head else ""
-    return [prefix + _render(part) for part in _pack(pieces, budget)]
+    out = []
+    for k, (part, n_overlap) in enumerate(_pack(pieces, budget)):
+        if k == 0:
+            repeat = ""  # the first part follows a paragraph break, nothing is copied
+        elif n_overlap:
+            repeat = prefix + _render(part[:n_overlap])
+        else:
+            repeat = head  # overlap skipped: only the table header is copied, if any
+        out.append((prefix + _render(part), repeat))
+    return out
 
 
 def _split_body(body, budget):
-    """Pack whole paragraphs; split only a paragraph that alone is over budget."""
+    """Pack whole paragraphs; split only a paragraph that alone is over budget.
+
+    Returns [(text, repeat), ...]; repeat is empty after a paragraph break.
+    """
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", body) if p.strip()]
     parts, current, used = [], [], 0
     for para in paragraphs:
         size = _size(para)
         if size > budget:
             if current:
-                parts.append("\n\n".join(current))
+                parts.append(("\n\n".join(current), ""))
             current, used = [], 0
             parts += _split_paragraph(para, budget)
         elif current and used + size > budget:
-            parts.append("\n\n".join(current))  # no overlap between paragraphs
+            parts.append(("\n\n".join(current), ""))  # no overlap between paragraphs
             current, used = [para], size
         else:
             current.append(para)
             used += size
     if current:
-        parts.append("\n\n".join(current))
+        parts.append(("\n\n".join(current), ""))
     return parts
 
 
 # --- Public ------------------------------------------------------------------
 
 def chunk_section(title, heading, body):
-    """Return the chunk texts for one section, each starting with its prefix."""
+    """Return [(chunk text, repeat), ...] for one section; each text starts with its prefix."""
     prefix = title if heading is None else f"{title} > {heading}"
     whole = f"{prefix}\n{body}" if body else prefix
     if count_tokens(whole) <= config.MAX_TOKENS:
-        return [whole]
+        return [(whole, "")]
     # count_tokens includes the 2 markers, so the rest is left for the body.
     budget = config.MAX_TOKENS - count_tokens(prefix + LABEL_ROOM)
     parts = _split_body(body, budget)
     n = len(parts)
-    return [f"{prefix} (part {i} of {n})\n{p}" for i, p in enumerate(parts, 1)]
+    return [(f"{prefix} (part {i} of {n})\n{p}", repeat)
+            for i, (p, repeat) in enumerate(parts, 1)]
 
 
 def chunk_note(name, text):
-    """Cut a note into chunks: [{"text", "section", "part", "parts"}, ...]."""
+    """Cut a note into chunks: [{"text", "section", "part", "parts", "repeat"}, ...].
+
+    repeat is the exact start of the body (text after the label line) that copies
+    the previous part, so retrieval can join parts without matching text.
+    """
     title, sections = parse_sections(name, text)
     chunks = []
     for heading, body in sections:
-        texts = chunk_section(title, heading, body)
-        for i, chunk_text in enumerate(texts, 1):
+        parts = chunk_section(title, heading, body)
+        for i, (chunk_text, repeat) in enumerate(parts, 1):
             chunks.append({"text": chunk_text, "section": heading or title,
-                           "part": i, "parts": len(texts)})
+                           "part": i, "parts": len(parts), "repeat": repeat})
     # Safety net: only a bug can get here, since splitting goes down to words.
     for c in chunks:
         n = count_tokens(c["text"])

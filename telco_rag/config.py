@@ -16,3 +16,9 @@ MODEL_DIR = Path.home() / ".cache" / "chroma" / "onnx_models" / MODEL_NAME / "on
 
 # Chroma cuts at 256 tokens; the model's [CLS] and [SEP] markers use 2 of them.
 MAX_TOKENS = 254
+
+# Search settings (docs/RETRIEVAL.md).
+MAX_QUERY_CHARS = 500
+RESULT_CAP = 8  # PLACEHOLDER: set from the eval run, just above the usual number of matches
+# PLACEHOLDER, NOT TUNED: None turns the cutoff off. The eval measures distances and sets it.
+MAX_DISTANCE = None
