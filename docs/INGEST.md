@@ -57,7 +57,9 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
 
 ## When it runs
 - Server starts: runs ingest. If ingest stops, the server does not start.
-- Every search: compares fingerprints. If a note changed:
+- Every search: compares fingerprints.
+  - If a note's roles changed in `access.yaml`: the server locks and refuses every search until it is restarted (docs/SERVER.md).
+  - If only a note's content changed:
   - re-ingest the changed notes under a lock
   - reopen the index, then answer
   - add the notice: "Notes or access rules were updated. Start a new chat to clear earlier results."
@@ -112,5 +114,6 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
 - Changing a setting or `chunking.py` rebuilds every note.
 - A second run with no changes rebuilds nothing. `--force` rebuilds all.
 - Server start runs ingest, and does not start if ingest stops.
-- A search after a note changes refreshes, answers from the new content, and adds the notice.
+- A search after a note's content changes refreshes, answers from the new content, and adds the notice.
+- A search after a note's roles change is refused, and so is every later search until restart.
 - If the refresh stops, the search is refused.

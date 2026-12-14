@@ -21,7 +21,7 @@ Status: implemented in `telco_rag/retrieval.py`. Cutoff rule set from the eval (
 
 - The server sends a name, a plain-words description and one input, `query`.
 - The LLM writes the query. Only the description and its judgement decide whether it searches.
-- The description says when to use the tool (faults, modems, Wi-Fi, billing, escalation, network procedures) and what to do when nothing is found: say so plainly, do not guess.
+- The description says what the tool is for in general terms, how to write the query, and what to do when nothing is found: say so plainly, do not guess. It lists no topics, so it cannot hint that notes only one role can see exist. The draft is in `docs/SERVER.md`.
 - The description never mentions the role. Access is enforced in code.
 - It is written in `server.py` and checked when we connect a real chat app.
 
@@ -44,7 +44,7 @@ Status: implemented in `telco_rag/retrieval.py`. Cutoff rule set from the eval (
 ## Decisions
 - **How many:** every chunk that passes the cutoff rule, nearest first, up to a cap of 8. The LLM chooses what to use.
 - **Question, two layers:**
-  - Ask: the description and input schema request a short phrase, at most 500 characters, with the key terms (device, symptom, what was tried) and no names, account numbers or addresses. Queries are logged.
+  - Ask: the description and the input's field text request a short phrase, at most 500 characters, with the key terms (device, symptom, what was tried) and no names, account numbers or addresses. Queries are logged.
   - Enforce: over 500 characters is rejected with "Question too long. Please ask in under 500 characters." The LLM can condense and retry. The log keeps the length, not the text.
 - **Result format:** plain numbered text inside clear delimiters. No distances, no role, no instructions.
   ```

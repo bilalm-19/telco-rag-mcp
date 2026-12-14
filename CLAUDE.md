@@ -37,6 +37,7 @@ Concepts used:
 - `docs/INGEST.md`         what ingest does, its files and functions
 - `docs/RETRIEVAL.md`      how a question is answered from the index
 - `docs/EVAL.md`           how retrieval is checked: questions, metrics, cutoff
+- `docs/SERVER.md`         the MCP server: role, start-up, refresh, tool, usage log
 - `README.md`, `AGENT_CARD.md`   written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
 
@@ -46,7 +47,8 @@ Concepts used:
   are filtered in the query, never returned or refused.
 - Ingest rebuilds each changed note and stores a fingerprint per note. The server runs
   ingest at startup, and on a search whose fingerprints no longer match the notes and
-  `access.yaml` it re-ingests before answering. If ingest stops, it refuses the search.
+  `access.yaml` it re-ingests before answering. If a note's roles changed, the server
+  locks and refuses every search until restarted. If ingest stops, it refuses the search.
 - Sign-in is out of scope: the client config (`ROLE=...`) stands in for it. The README
   must say so.
 - Never invent results or numbers. Any figure in the README comes from a real run.
