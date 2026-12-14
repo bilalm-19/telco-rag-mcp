@@ -1,6 +1,6 @@
 # Real client test
 
-Status: ready to run. Checks what the subagent test could not: real MCP tool calling in a chat app.
+Status: run on 2026-12-14. Results: `eval/results/client_test.md` and `eval/results/refresh_and_lock.md`. The run used a shorter question set than Parts 1 to 3 below (see `docs/CLIENT_TEST_CHECKLIST.md`), and a client-side preference text, because Claude Desktop did not pass the server instructions to the chat. Checks what the subagent test could not: real MCP tool calling in a chat app.
 Results go in the table at the end. Counts only, reported as they are.
 
 ## What it checks

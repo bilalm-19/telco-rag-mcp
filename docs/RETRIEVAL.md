@@ -113,7 +113,7 @@ A badly spelled question has a larger distance and could fall past the cutoff, s
 - Join: a temporary index with one deliberately long section that splits; a search returns the section joined, in order, with no repeated sentence. The joined text equals the section's original body.
 - Every stored `repeat` is an exact prefix of its chunk's body (checked in the ingest tests, including a table and a paragraph-boundary cut).
 
-## Build order
+## Build order (all steps done)
 1. Move `open_collection` to `store.py`, update `ingest.py` and its tests.
    Also make `chunking.py` return `repeat` for each chunk, and have `replace_note` store it. This changes the fingerprint, so every note rebuilds once.
 2. Add the settings to `config.py`.

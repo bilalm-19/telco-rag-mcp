@@ -92,7 +92,7 @@ Status: implemented in `telco_rag/`, tests in `tests/`.
 - One entry per chunk:
   - text and its 384 numbers
   - source note, section, part and parts (for example 2 of 4)
-  - `repeat`: the text copied from the previous part, used to join parts at search time (to be added with retrieval)
+  - `repeat`: the text copied from the previous part, used to join parts at search time
   - the two role tags
   - the note's fingerprint
 - Cosine distance, model `all-MiniLM-L6-v2`.

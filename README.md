@@ -142,7 +142,7 @@ Add a second entry named `support-network` with `"ROLE": "network"`. Restart the
 | Server instructions | the server | **Not in the Claude Desktop chat tested** |
 | Preference text | you, in the chat app | **Yes. This worked** |
 
-Real test: with the preference text, **8 of 8** support questions searched, files cited on 7 of 7 answers, **0** restricted chunks to frontline; 2 of 8 answers were incomplete (a relevant chunk wasn't returned). One run each. [Table](eval/results/client_test.md) · [Full setup and quirks](docs/SETUP.md)
+Real test (Claude Desktop, model Claude Sonnet 5.5): with the preference text, **8 of 8** support questions searched, files cited on 7 of 7 answers, **0** restricted chunks to frontline; 2 of 8 answers were incomplete (a relevant chunk wasn't returned). One run each. [Table](eval/results/client_test.md) · [Full setup and quirks](docs/SETUP.md)
 
 ## Security and limits
 | | |
