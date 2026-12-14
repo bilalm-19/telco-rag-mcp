@@ -39,8 +39,23 @@ Concepts used:
 - `docs/EVAL.md`           how retrieval is checked: questions, metrics, cutoff
 - `docs/SERVER.md`         the MCP server: role, start-up, refresh, tool, usage log
 - `docs/CLIENT_TEST.md`    how the real chat client test is run and recorded
-- `README.md`, `AGENT_CARD.md`   written once results are verified
+- `README.md`       written once results are verified
 - `data/`            generated Chroma index and usage.db (git-ignored)
+
+## Commands
+Run from the project folder. The venv is `.venv`. All checked on 2026-12-14.
+
+    .\.venv\Scripts\python.exe -m pytest -q                 # tests (84 passed)
+    .\.venv\Scripts\python.exe -m telco_rag.ingest          # build or refresh the index
+    .\.venv\Scripts\python.exe -m telco_rag.ingest --force  # rebuild every note
+    .\.venv\Scripts\python.exe -m eval.run_eval --adopted   # retrieval eval with the adopted cutoff rule
+    .\.venv\Scripts\python.exe -m eval.run_eval --adopted --questions eval/questions_long.csv
+    .\.venv\Scripts\python.exe eval\usage_report.py --last 20   # recent rows of data/usage.db
+
+- Server: `python -m telco_rag.server` with the `ROLE` env var set to `frontline` or `network`. It speaks MCP over stdio, so a client starts it. With `ROLE` unset it prints "Server not started" and exits. Client config examples are in `docs/SERVER.md` and `docs/CLIENT_TEST.md`.
+- Claude Desktop ignores `cwd` in its config, so the config needs `PYTHONPATH` set to the project folder.
+- Run eval scripts with `-m`. Running `eval\run_eval.py` directly fails with "No module named 'telco_rag'".
+- `run_eval` exits 1 on an access violation. Its "Failed rows" line lists out-of-scope questions that returned something (row 22 in `questions.csv`), which is not an access failure.
 
 ## Rules
 - Role access is enforced in code, never in a prompt or tool description.
